@@ -106,16 +106,24 @@ async function fetchIsa() {
 }
 
 async function fetchCma() {
+  // 분기마다 저축은행 약 80곳이 뒤에 추가되므로, 마지막 두 페이지에 최근 분기가 모두 들어 있다
+  const pageSize = 100;
   const count = await getFromPortal('savings-bank', BANK_URL, { resultType: 'json', numOfRows: 1, pageNo: 1 });
-  const totalCount = count.getFinanceStateList?.totalCount || 0;
-  // 마지막 페이지가 덜 채워져 있으면 그 앞 페이지를 사용
-  const lastPage = Math.ceil(totalCount / 10);
-  const pageNo = totalCount % 10 !== 0 && lastPage > 1 ? lastPage - 1 : lastPage;
-  const result = await getFromPortal('savings-bank', BANK_URL, { resultType: 'json', numOfRows: 10, pageNo });
-  return requireItems(toArray(result.getFinanceStateList?.item), '저축은행 금리')
+  const lastPage = Math.ceil((count.getFinanceStateList?.totalCount || 0) / pageSize);
+  const items = [];
+  for (let pageNo = Math.max(1, lastPage - 1); pageNo <= lastPage; pageNo += 1) {
+    const page = await getFromPortal('savings-bank', BANK_URL, { resultType: 'json', numOfRows: pageSize, pageNo });
+    items.push(...toArray(page.getFinanceStateList?.item));
+  }
+
+  const quarter = latest(items, 'ym');
+  return requireItems(items.filter((item) => item.ym === quarter && parseFloat(item.dpsAvgIrt) > 0), '저축은행 금리')
     .sort((a, b) => parseFloat(b.dpsAvgIrt) - parseFloat(a.dpsAvgIrt))
     .slice(0, 5)
-    .map((item) => pick(item, ['ym', 'finIstNm', 'dpsAvgIrt', 'bisTotCptRto']));
+    .map((item) => ({
+      ...pick(item, ['ym', 'dpsAvgIrt', 'bisTotCptRto']),
+      finIstNm: item.finIstNm.replace(/\(주\)|㈜/g, '').trim(),
+    }));
 }
 
 async function fetchSubscription() {
