@@ -45,8 +45,7 @@ const housingData = {
     category: 'housing',
     title: '주택청약 (번호표)',
     description: '내 집 마련을 위한 대기 번호표! 미리 줄을 서두면 유리해요!',
-    videoUrl:
-      'https://firebasestorage.googleapis.com/v0/b/project1-13bc0.firebasestorage.app/o/project1%2Fvideo%2FHousing_Subscription_Animation_Concept.mp4?alt=media&token=24fd9b64-6785-43d8-b72c-7bed1ba70387',
+    videoUrl: null,
     bullets: [
       '내 집 마련의 첫걸음! 청약통장을 먼저 만들어야 해요.',
       '납입 횟수와 금액이 많을수록 당첨에 유리해요.',
