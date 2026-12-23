@@ -15,16 +15,13 @@ function CMASection() {
   const { data, loading } = usePublicData('cma');
   const cmaData = data ?? [];
 
-  // 평균 금리 계산용
-  const avgCmaRate = cmaData.length > 0
-    ? cmaData.reduce((sum, item) => sum + parseFloat(item.dpsAvgIrt || 0), 0) / cmaData.length
-    : 2.5;
+  const cmaRate = 2.5; // 계산 예시에 쓰는 CMA 금리 (실제 금리는 상품마다 다름)
 
   const normalRate = 0.1; // 일반 입출금 통장 금리 (0.1%)
 
   // 하루 이자 계산
   const dailyInterestNormal = Math.round((amount * (normalRate / 100)) / 365);
-  const dailyInterestCMA = Math.round((amount * (avgCmaRate / 100)) / 365);
+  const dailyInterestCMA = Math.round((amount * (cmaRate / 100)) / 365);
   const dailyDifference = dailyInterestCMA - dailyInterestNormal;
 
   return (
@@ -68,7 +65,7 @@ function CMASection() {
         {/* 하루 이자 결과 */}
         <div className="bg-[#F0FDF4] rounded-xl p-3 border border-[#059669]/20">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] text-[#4A3F35]">CMA 하루 이자 (연 {avgCmaRate.toFixed(1)}%)</span>
+            <span className="text-[11px] text-[#4A3F35]">CMA 하루 이자 (연 {cmaRate.toFixed(1)}% 예시)</span>
             <span className="text-[13px] font-bold text-[#059669]">+{fmt(dailyInterestCMA)}원</span>
           </div>
           <div className="flex items-center justify-between">
@@ -107,7 +104,7 @@ function CMASection() {
               <div className="w-full h-10 bg-[#EFF6FF] rounded-xl overflow-hidden flex items-center relative">
                 <div
                   className="bg-[#60A5FA] h-full"
-                  style={{ width: `${(normalRate / avgCmaRate) * 100}%` }}
+                  style={{ width: `${(normalRate / cmaRate) * 100}%` }}
                 />
                 <span className="absolute left-3 text-[10px] font-bold text-[#60A5FA]">
                   {fmt(Math.round(amount * (normalRate / 100)))}원
@@ -123,12 +120,12 @@ function CMASection() {
                 <span className="text-base">🅿️</span>
                 <span className="text-[11px] font-bold text-[#4A3F35]">CMA/파킹통장</span>
               </div>
-              <span className="text-[12px] font-bold text-[#059669]">연 {avgCmaRate.toFixed(1)}%</span>
+              <span className="text-[12px] font-bold text-[#059669]">연 {cmaRate.toFixed(1)}%</span>
             </div>
             <div className="relative">
               <div className="w-full h-10 bg-[#F0FDF4] rounded-xl overflow-hidden flex items-center">
                 <div className="bg-[#34D399] h-full w-full flex items-center justify-end pr-2">
-                  <span className="text-[11px] font-bold text-white">{fmt(Math.round(amount * (avgCmaRate / 100)))}원</span>
+                  <span className="text-[11px] font-bold text-white">{fmt(Math.round(amount * (cmaRate / 100)))}원</span>
                 </div>
               </div>
             </div>
@@ -137,15 +134,15 @@ function CMASection() {
 
         {/* 차이 강조 */}
         <div className="mt-4 bg-[#FFF9F0] rounded-xl p-3 border border-[#FFEDD5]/50 text-center">
-          <p className="text-[10px] text-[#4A3F35] mb-1">CMA가 <span className="font-bold text-[#FF8A00]">{(avgCmaRate / normalRate).toFixed(0)}배</span> 더 많은 이자를 줘요!</p>
-          <p className="text-[14px] font-bold text-[#FF8A00]">+{fmt(Math.round(amount * ((avgCmaRate - normalRate) / 100)))}원 더 받아요</p>
+          <p className="text-[10px] text-[#4A3F35] mb-1">CMA가 <span className="font-bold text-[#FF8A00]">{(cmaRate / normalRate).toFixed(0)}배</span> 더 많은 이자를 줘요!</p>
+          <p className="text-[14px] font-bold text-[#FF8A00]">+{fmt(Math.round(amount * ((cmaRate - normalRate) / 100)))}원 더 받아요</p>
         </div>
       </div>
 
-      {/* ── CMA 금리 높은 곳 TOP 5 ── */}
+      {/* ── 저축은행 예금 금리 TOP 5 ── */}
       <div className={`${commonStyles.card} mt-4`}>
         <div className="flex justify-between items-baseline mb-4">
-          <h3 className="text-sm font-bold text-[#4A3F35]">CMA 금리 높은 곳 TOP 5</h3>
+          <h3 className="text-sm font-bold text-[#4A3F35]">저축은행 예금 금리 TOP 5</h3>
           {cmaData.length > 0 && (
             <span className="text-[9px] text-[#8B7E74] whitespace-nowrap ml-2">
               {cmaData[0].ym?.slice(0, 4)}년 {parseInt(cmaData[0].ym?.slice(4))}월 기준
@@ -194,6 +191,9 @@ function CMASection() {
         ) : (
           <p className="text-xs text-[#8B7E74]">금리 데이터를 불러올 수 없어요.</p>
         )}
+        <p className="mt-3 text-[11px] text-[#8B7E74] leading-relaxed">
+          * 은행별 평균 예금 금리예요. 파킹통장과 CMA 금리는 상품마다 다르니 가입 전에 확인하세요.
+        </p>
       </div>
 
       {/* ── CMA 활용 꿀팁 ── */}

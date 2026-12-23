@@ -9,7 +9,7 @@
 | 파일 | 데이터 | API | 사용처 |
 |------|--------|-----|--------|
 | `market.json` | 코스피, 코스닥 지수 | Yahoo Finance (키 없음) | 18번 주식 |
-| `cma.json` | 저축은행 평균 예금금리 | 공공데이터포털 `GetSavingsBankFinanceService` | 11번 CMA |
+| `cma.json` | 저축은행 평균 예금금리 TOP 5 | 공공데이터포털 `GetSavingsBankFinanceService` | 11번 CMA |
 | `isa.json` | ISA 수익률, 가입현황 | 공공데이터포털 `GetISAInfoService_V2` | 10번 ISA |
 | `subscription.json` | 청약통장 가입, 지역별 신청자 | `ApplyhomeBnkbStatSvc`, `ApplyhomeStatSvc` | 25번 주택청약 |
 
