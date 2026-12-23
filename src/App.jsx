@@ -1,9 +1,10 @@
 import React, { Suspense, lazy } from 'react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import MainPage from './pages/main/MainPage';
 
 const LearnPage = lazy(() => import('./pages/learn/LearnPage'));
 const LearnDetailPage = lazy(() => import('./pages/learn/LearnDetailPage'));
+const CollectionPage = lazy(() => import('./pages/collection/CollectionPage'));
 const PortfolioPage = lazy(() => import('./pages/portfolio/PortfolioPage'));
 
 function App() {
@@ -13,8 +14,10 @@ function App() {
         <Routes>
           <Route path="/" element={<MainPage />} />
           <Route path="/learn" element={<LearnPage />} />
-              <Route path="/learn/:id" element={<LearnDetailPage />} />
+          <Route path="/learn/:id" element={<LearnDetailPage />} />
+          <Route path="/menu/:name" element={<CollectionPage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
     </HashRouter>
