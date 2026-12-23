@@ -211,7 +211,7 @@ function DepositSection() {
           <div className="bg-[#F0FDF4] rounded-xl px-4 py-3 flex items-start gap-2.5">
             <span className="text-[#059669] font-bold text-sm mt-0.5 shrink-0">✓</span>
             <p className="text-xs text-[#4A3F35] leading-relaxed">
-              <span className="font-bold">예금자보호 5,000만원</span> — 은행이 망해도 1인당 5,000만원까지는 보호받을 수 있어요. 큰 금액은 나눠서 넣는 것도 방법!
+              <span className="font-bold">예금자보호 1억원</span> — 은행이 망해도 한 은행에서 1인당 원금과 이자를 합쳐 1억원까지 보호받을 수 있어요. 큰 금액은 나눠서 넣는 것도 방법!
             </p>
           </div>
 

@@ -37,6 +37,8 @@ function StocksSection() {
   };
 
   const marketData = fetchedMarketData || defaultMarketData;
+  // 지수를 못 불러오면 훅이 예시 숫자를 돌려주므로 실시간으로 표시하지 않음
+  const isSampleData = !marketLoading && (Boolean(marketError) || !fetchedMarketData);
 
   // 시장 날씨 판정 함수
   const getMarketWeather = (changeRate) => {
@@ -108,7 +110,12 @@ function StocksSection() {
                 <span className="text-xs text-[#8B7E74]">업데이트 중...</span>
               </div>
             )}
-            {!marketLoading && fetchedMarketData && (
+            {isSampleData && (
+              <div className="text-xs font-bold text-[#DC2626]">
+                예시 숫자예요
+              </div>
+            )}
+            {!marketLoading && !isSampleData && (
               <div className="text-xs text-[#059669]">
                 ✓ 실시간
               </div>
@@ -236,7 +243,7 @@ function StocksSection() {
         {/* 시장 분위기 */}
         <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-3 border border-blue-200">
           <p className="text-xs text-center text-[#3E2C1C] font-medium">
-            💬 {marketMood}
+            💬 {isSampleData ? '지금은 지수를 불러오지 못했어요. 위 숫자는 실제 지수가 아니에요.' : marketMood}
           </p>
         </div>
 

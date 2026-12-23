@@ -12,7 +12,7 @@
 ## 2. 공공데이터포털 - 저축은행 금융 API — CMA / 은행안전성 페이지
 - **파일:** `src/components/learn/CMASection.jsx`, `src/components/learn/BankSafetySection.jsx`
 - **API Endpoint:** `https://apis.data.go.kr/B190017/service/GetSavingsBankFinanceService/getFinanceStateList`
-- **API Key:** `06b3477db7333064915456425b02c1111869ed411d0c1b277de5d212ea7464be` (소스코드 하드코딩)
+- **API Key:** `.env의 VITE_SERVICE_KEY`
 - **데이터:** CMA/파킹통장 금리 TOP5, 은행명, 평균예금금리, BIS비율, 연체율
 - **갱신 주기:** 컴포넌트 마운트 시 1회 호출
 
@@ -21,7 +21,7 @@
 - **API Endpoint:** `https://apis.data.go.kr/1160100/GetISAInfoService_V2`
   - `/getMPBenefitRateInfo_V2` (MP 수익률)
   - `/getJoinStatus_V2` (가입현황)
-- **API Key:** `06b3477db7333064915456425b02c1111869ed411d0c1b277de5d212ea7464be` (소스코드 하드코딩)
+- **API Key:** `.env의 VITE_SERVICE_KEY`
 - **데이터:** ISA MP 수익률 TOP5 (금융사별 1년 수익률), 업권별 가입현황 통계
 - **갱신 주기:** 컴포넌트 마운트 시 1회 호출
 
@@ -30,7 +30,7 @@
 - **API Endpoint:**
   - `https://api.odcloud.kr/api/ApplyhomeBnkbStatSvc/v1/getBnkbAcnutAllStat` (청약통장 현황)
   - `https://api.odcloud.kr/api/ApplyhomeStatSvc/v1/getAPTReqstAreaStat` (지역별/연령대별 청약 신청)
-- **API Key:** `06b3477db7333064915456425b02c1111869ed411d0c1b277de5d212ea7464be` (소스코드 하드코딩)
+- **API Key:** `.env의 VITE_SERVICE_KEY`
 - **데이터:** 청약통장 가입 통계, 지역별 아파트 청약 신청 현황 (30대 이하/40대/50대/60대 이상)
 - **갱신 주기:** 컴포넌트 마운트 시 1회 호출
 
@@ -45,5 +45,5 @@
 ---
 
 ## 참고사항
-- API 키가 컴포넌트 파일에 직접 하드코딩되어 있음 → `.env` 파일로 통일 권장
+- API 키는 `.env`에서 읽음. 단, 빌드 결과(JS)에는 포함되므로 배포하면 공개됨
 - 적금 페이지(7번) 금리 TOP5 영역은 현재 비어있는 상태

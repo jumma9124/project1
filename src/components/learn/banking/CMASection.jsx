@@ -168,7 +168,7 @@ function CMASection() {
 
         {/* 차이 강조 */}
         <div className="mt-4 bg-[#FFF9F0] rounded-xl p-3 border border-[#FFEDD5]/50 text-center">
-          <p className="text-[10px] text-[#4A3F35] mb-1">CMA가 <span className="font-bold text-[#FF8A00]">{((avgCmaRate / normalRate) * 100).toFixed(0)}배</span> 더 많은 이자를 줘요!</p>
+          <p className="text-[10px] text-[#4A3F35] mb-1">CMA가 <span className="font-bold text-[#FF8A00]">{(avgCmaRate / normalRate).toFixed(0)}배</span> 더 많은 이자를 줘요!</p>
           <p className="text-[14px] font-bold text-[#FF8A00]">+{fmt(Math.round(amount * ((avgCmaRate - normalRate) / 100)))}원 더 받아요</p>
         </div>
       </div>

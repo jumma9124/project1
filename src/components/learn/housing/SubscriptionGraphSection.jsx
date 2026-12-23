@@ -17,9 +17,9 @@ function SubscriptionGraphSection() {
   const [showTitleTip, setShowTitleTip] = useState(false);
 
   // 청약 가점 계산기 상태
-  const [noHousePeriod, setNoHousePeriod] = useState('0'); // 무주택 기간 (년)
-  const [dependents, setDependents] = useState('0'); // 부양가족 수
-  const [savingsPeriod, setSavingsPeriod] = useState('0'); // 통장 가입 기간 (년)
+  const [noHousePeriod, setNoHousePeriod] = useState('0'); // 무주택 기간 (점수)
+  const [dependents, setDependents] = useState('5'); // 부양가족 수 (점수)
+  const [savingsPeriod, setSavingsPeriod] = useState('1'); // 통장 가입 기간 (점수)
 
   // 특별공급 팝업 상태
   const [selectedSpecial, setSelectedSpecial] = useState(null);
@@ -80,9 +80,9 @@ function SubscriptionGraphSection() {
 
   // 청약 가점 계산 함수
   const calculateScore = () => {
-    const noHouseScore = parseInt(noHousePeriod) * 2; // 무주택 기간 (최대 32점)
-    const dependentsScore = parseInt(dependents) * 5; // 부양가족 (최대 35점)
-    const savingsScore = parseInt(savingsPeriod) * 1; // 통장 가입 기간 (최대 17점)
+    const noHouseScore = parseInt(noHousePeriod); // 무주택 기간 (최대 32점)
+    const dependentsScore = parseInt(dependents); // 부양가족 (최대 35점)
+    const savingsScore = parseInt(savingsPeriod); // 통장 가입 기간 (최대 17점)
     return Math.min(noHouseScore + dependentsScore + savingsScore, 84);
   };
 
@@ -272,23 +272,23 @@ function SubscriptionGraphSection() {
                   onChange={(e) => setNoHousePeriod(e.target.value)}
                   className="w-full px-2 py-1 text-[11px] border border-blue-300 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-blue-400"
                 >
-                  <option value="0">0년 (0점)</option>
-                  <option value="1">1년 (2점)</option>
-                  <option value="2">2년 (4점)</option>
-                  <option value="3">3년 (6점)</option>
-                  <option value="4">4년 (8점)</option>
-                  <option value="5">5년 (10점)</option>
-                  <option value="6">6년 (12점)</option>
-                  <option value="7">7년 (14점)</option>
-                  <option value="8">8년 (16점)</option>
-                  <option value="9">9년 (18점)</option>
-                  <option value="10">10년 (20점)</option>
-                  <option value="11">11년 (22점)</option>
-                  <option value="12">12년 (24점)</option>
-                  <option value="13">13년 (26점)</option>
-                  <option value="14">14년 (28점)</option>
-                  <option value="15">15년 (30점)</option>
-                  <option value="16">16년 이상 (32점)</option>
+                  <option value="0">유주택 또는 만 30세 미만 미혼 (0점)</option>
+                  <option value="2">1년 미만 (2점)</option>
+                  <option value="4">1년~2년 (4점)</option>
+                  <option value="6">2년~3년 (6점)</option>
+                  <option value="8">3년~4년 (8점)</option>
+                  <option value="10">4년~5년 (10점)</option>
+                  <option value="12">5년~6년 (12점)</option>
+                  <option value="14">6년~7년 (14점)</option>
+                  <option value="16">7년~8년 (16점)</option>
+                  <option value="18">8년~9년 (18점)</option>
+                  <option value="20">9년~10년 (20점)</option>
+                  <option value="22">10년~11년 (22점)</option>
+                  <option value="24">11년~12년 (24점)</option>
+                  <option value="26">12년~13년 (26점)</option>
+                  <option value="28">13년~14년 (28점)</option>
+                  <option value="30">14년~15년 (30점)</option>
+                  <option value="32">15년 이상 (32점)</option>
                 </select>
               </div>
 
@@ -302,14 +302,13 @@ function SubscriptionGraphSection() {
                   onChange={(e) => setDependents(e.target.value)}
                   className="w-full px-2 py-1 text-[11px] border border-orange-300 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-orange-400"
                 >
-                  <option value="0">0명 (0점)</option>
-                  <option value="1">1명 (5점)</option>
-                  <option value="2">2명 (10점)</option>
-                  <option value="3">3명 (15점)</option>
-                  <option value="4">4명 (20점)</option>
-                  <option value="5">5명 (25점)</option>
-                  <option value="6">6명 (30점)</option>
-                  <option value="7">7명 이상 (35점)</option>
+                  <option value="5">0명 (5점)</option>
+                  <option value="10">1명 (10점)</option>
+                  <option value="15">2명 (15점)</option>
+                  <option value="20">3명 (20점)</option>
+                  <option value="25">4명 (25점)</option>
+                  <option value="30">5명 (30점)</option>
+                  <option value="35">6명 이상 (35점)</option>
                 </select>
               </div>
 
@@ -323,22 +322,23 @@ function SubscriptionGraphSection() {
                   onChange={(e) => setSavingsPeriod(e.target.value)}
                   className="w-full px-2 py-1 text-[11px] border border-green-300 rounded-md bg-white focus:outline-none focus:ring-1 focus:ring-green-400"
                 >
-                  <option value="0">6개월 미만 (0점)</option>
-                  <option value="1">6개월~1년 (1점)</option>
-                  <option value="2">1년~2년 (2점)</option>
-                  <option value="3">2년~3년 (3점)</option>
-                  <option value="4">3년~4년 (4점)</option>
-                  <option value="5">4년~5년 (5점)</option>
-                  <option value="6">5년~6년 (6점)</option>
-                  <option value="7">6년~7년 (7점)</option>
-                  <option value="8">8년~9년 (8점)</option>
-                  <option value="9">9년~10년 (9점)</option>
-                  <option value="10">10년~11년 (10점)</option>
-                  <option value="11">11년~12년 (11점)</option>
-                  <option value="12">12년~13년 (12점)</option>
-                  <option value="13">13년~14년 (13점)</option>
-                  <option value="14">14년~15년 (14점)</option>
-                  <option value="15">15년 이상 (15점)</option>
+                  <option value="1">6개월 미만 (1점)</option>
+                  <option value="2">6개월~1년 (2점)</option>
+                  <option value="3">1년~2년 (3점)</option>
+                  <option value="4">2년~3년 (4점)</option>
+                  <option value="5">3년~4년 (5점)</option>
+                  <option value="6">4년~5년 (6점)</option>
+                  <option value="7">5년~6년 (7점)</option>
+                  <option value="8">6년~7년 (8점)</option>
+                  <option value="9">7년~8년 (9점)</option>
+                  <option value="10">8년~9년 (10점)</option>
+                  <option value="11">9년~10년 (11점)</option>
+                  <option value="12">10년~11년 (12점)</option>
+                  <option value="13">11년~12년 (13점)</option>
+                  <option value="14">12년~13년 (14점)</option>
+                  <option value="15">13년~14년 (15점)</option>
+                  <option value="16">14년~15년 (16점)</option>
+                  <option value="17">15년 이상 (17점)</option>
                 </select>
               </div>
             </div>

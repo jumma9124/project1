@@ -219,8 +219,8 @@ src/
 
 ### .env 파일 설정
 ```env
-VITE_FINLIFE_API_KEY=06b3477db7333064915456425b02c1111869ed411d0c1b277de5d212ea7464be
-VITE_SERVICE_KEY=06b3477db7333064915456425b02c1111869ed411d0c1b277de5d212ea7464be
+VITE_FINLIFE_API_KEY=발급받은_인증키
+VITE_SERVICE_KEY=발급받은_인증키
 ```
 - `VITE_SERVICE_KEY`: ISASection, CMASection, SubscriptionGraphSection에서 사용
 - `VITE_FINLIFE_API_KEY`: DepositSection (FinLife API 활성화 후 사용 예정)
