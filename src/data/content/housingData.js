@@ -45,11 +45,11 @@ const housingData = {
     category: 'housing',
     title: '주택청약 (번호표)',
     description: '내 집 마련을 위한 대기 번호표! 미리 줄을 서두면 유리해요!',
-    videoUrl: null,
+    videoUrl: `${import.meta.env.BASE_URL}videos/housing-subscription.mp4`,
     bullets: [
       '내 집 마련의 첫걸음! 청약통장을 먼저 만들어야 해요.',
       '납입 횟수와 금액이 많을수록 당첨에 유리해요.',
-      '만 19세 이상이면 누구나 가입할 수 있어요.',
+      '나이 제한 없이 누구나 가입할 수 있어요.',
     ],
   },
   26: {

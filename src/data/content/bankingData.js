@@ -58,7 +58,7 @@ const bankingData = {
     category: 'banking',
     title: 'ISA (마법 바구니)',
     description: '여러 금융 상품을 하나의 바구니에 담아 세금 혜택까지 받는 마법의 바구니예요!',
-    videoUrl: null,
+    videoUrl: `${import.meta.env.BASE_URL}videos/isa-basket.mp4`,
     bullets: [
       '예금, 적금, 펀드, ETF를 하나의 계좌에 담을 수 있어요.',
       '일정 기간 유지하면 수익에 대한 세금을 줄여줘요.',
