@@ -37,6 +37,7 @@ jobs:
       - name: 새 데이터 받기
         env:
           PUBLIC_DATA_KEY: ${{ secrets.PUBLIC_DATA_KEY }}
+          DATA_RELAY_URL: https://project1-inky-tau.vercel.app
           PREVIOUS_DATA: ${{ runner.temp }}/site/data
           ALLOW_FAILURE: ${{ github.event_name == 'pull_request' && '1' || '0' }}
         run: node scripts/fetch-public-data.mjs

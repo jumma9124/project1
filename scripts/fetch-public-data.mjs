@@ -25,15 +25,20 @@ const plainKey = decodeURIComponent(KEY ?? '');
 // apis.data.go.kr 은 GitHub 서버에서 연결되지 않으므로 서울 중계 서버를 거친다
 function getFromPortal(name, url, params) {
   if (!RELAY) return getJson(url, { ...params, serviceKey: plainKey });
-  return getJson(`${RELAY}/api/public-data`, { name, ...params }, { 'x-data-key': plainKey });
+  return getJson(`${RELAY}/api/public-data`, { name, ...params }, {
+    headers: { 'x-data-key': plainKey },
+    // 병합 직후에는 중계 서버도 새로 배포되는 중일 수 있어 1분 정도 기다린다
+    attempts: 6,
+    delay: 4000,
+  });
 }
 
-async function getJson(url, params = {}, headers = {}) {
+async function getJson(url, params = {}, { headers = {}, attempts = 3, delay = 2000 } = {}) {
   const target = new URL(url);
   Object.entries(params).forEach(([name, value]) => target.searchParams.set(name, value));
 
   let lastError;
-  for (let attempt = 1; attempt <= 3; attempt += 1) {
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
       const response = await fetch(target, {
         headers: { 'User-Agent': 'Mozilla/5.0', ...headers },
@@ -48,7 +53,7 @@ async function getJson(url, params = {}, headers = {}) {
       }
     } catch (error) {
       lastError = error;
-      if (attempt < 3) await wait(attempt * 2000);
+      if (attempt < attempts) await wait(attempt * delay);
     }
   }
   throw lastError;
