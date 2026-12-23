@@ -13,6 +13,10 @@
 | `isa.json` | ISA 수익률, 가입현황 | 공공데이터포털 `GetISAInfoService_V2` | 10번 ISA |
 | `subscription.json` | 청약통장 가입, 지역별 신청자 | `ApplyhomeBnkbStatSvc`, `ApplyhomeStatSvc` | 25번 주택청약 |
 
+## 서울 중계 서버
+
+`apis.data.go.kr`(ISA, 저축은행)은 GitHub 서버에서 연결되지 않아 Vercel 서울 지역에서 실행되는 `api/public-data.mjs`를 거쳐 받습니다. 정해진 API 3개만 전달하며, 인증키는 요청할 때 받아 쓰고 저장하지 않습니다. 주소 뒤에 `/api/public-data`를 붙여 열면 연결 상태를 확인할 수 있습니다.
+
 ## 인증키
 
 공공데이터포털 인증키는 저장소의 **Settings > Secrets and variables > Actions**에 `PUBLIC_DATA_KEY`라는 이름으로 보관합니다. 키를 재발급받으면 이 값만 바꾸면 됩니다.

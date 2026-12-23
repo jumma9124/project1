@@ -3,12 +3,14 @@
 //
 //   PUBLIC_DATA_KEY  공공데이터포털 인증키
 //   PREVIOUS_DATA    지난번에 저장한 데이터 폴더 (받기에 실패하면 이 데이터를 유지)
+//   DATA_RELAY_URL   서울 중계 서버 주소 (api/public-data.mjs). 없으면 직접 연결
 //   ALLOW_FAILURE    1이면 인증키가 없어도 오류로 끝내지 않음 (PR 확인용)
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const KEY = process.env.PUBLIC_DATA_KEY?.trim();
 const PREVIOUS = process.env.PREVIOUS_DATA;
+const RELAY = process.env.DATA_RELAY_URL?.trim().replace(/\/+$/, '');
 const OUT = path.resolve(import.meta.dirname, '../public/data');
 
 const ISA_URL = 'https://apis.data.go.kr/1160100/GetISAInfoService_V2';
@@ -17,18 +19,25 @@ const HOUSING_URL = 'https://api.odcloud.kr/api';
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function getJson(url, params = {}, { needsKey = true } = {}) {
+// 포털의 "Encoding" 키를 넣어도 이중으로 인코딩되지 않게 한다
+const plainKey = decodeURIComponent(KEY ?? '');
+
+// apis.data.go.kr 은 GitHub 서버에서 연결되지 않으므로 서울 중계 서버를 거친다
+function getFromPortal(name, url, params) {
+  if (!RELAY) return getJson(url, { ...params, serviceKey: plainKey });
+  return getJson(`${RELAY}/api/public-data`, { name, ...params }, { 'x-data-key': plainKey });
+}
+
+async function getJson(url, params = {}, headers = {}) {
   const target = new URL(url);
   Object.entries(params).forEach(([name, value]) => target.searchParams.set(name, value));
-  // 포털의 "Encoding" 키를 넣어도 이중으로 인코딩되지 않게 한다
-  if (needsKey) target.searchParams.set('serviceKey', decodeURIComponent(KEY ?? ''));
 
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
       const response = await fetch(target, {
-        headers: { 'User-Agent': 'Mozilla/5.0' },
-        signal: AbortSignal.timeout(20_000),
+        headers: { 'User-Agent': 'Mozilla/5.0', ...headers },
+        signal: AbortSignal.timeout(30_000),
       });
       const body = await response.text();
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -56,8 +65,8 @@ function requireItems(items, label) {
 
 async function fetchIsa() {
   const params = { pageNo: 1, numOfRows: 1000, resultType: 'json' };
-  const profit = await getJson(`${ISA_URL}/getMPBenefitRateInfo_V2`, params);
-  const join = await getJson(`${ISA_URL}/getJoinStatus_V2`, params);
+  const profit = await getFromPortal('isa-profit', `${ISA_URL}/getMPBenefitRateInfo_V2`, params);
+  const join = await getFromPortal('isa-join', `${ISA_URL}/getJoinStatus_V2`, params);
 
   // 가장 최근 기준일의 1년 수익률을 회사별 최고값으로 정리
   const yearly = toArray(profit.response?.body?.items?.item).filter((item) => item.trm === '1년' && item.cmpyNm);
@@ -92,12 +101,12 @@ async function fetchIsa() {
 }
 
 async function fetchCma() {
-  const count = await getJson(BANK_URL, { resultType: 'json', numOfRows: 1, pageNo: 1 });
+  const count = await getFromPortal('savings-bank', BANK_URL, { resultType: 'json', numOfRows: 1, pageNo: 1 });
   const totalCount = count.getFinanceStateList?.totalCount || 0;
   // 마지막 페이지가 덜 채워져 있으면 그 앞 페이지를 사용
   const lastPage = Math.ceil(totalCount / 10);
   const pageNo = totalCount % 10 !== 0 && lastPage > 1 ? lastPage - 1 : lastPage;
-  const result = await getJson(BANK_URL, { resultType: 'json', numOfRows: 10, pageNo });
+  const result = await getFromPortal('savings-bank', BANK_URL, { resultType: 'json', numOfRows: 10, pageNo });
   return requireItems(toArray(result.getFinanceStateList?.item), '저축은행 금리')
     .sort((a, b) => parseFloat(b.dpsAvgIrt) - parseFloat(a.dpsAvgIrt))
     .slice(0, 5)
@@ -106,10 +115,10 @@ async function fetchCma() {
 
 async function fetchSubscription() {
   const accounts = await getJson(`${HOUSING_URL}/ApplyhomeBnkbStatSvc/v1/getBnkbAcnutAllStat`, {
-    page: 1, perPage: 100, returnType: 'JSON',
+    page: 1, perPage: 100, returnType: 'JSON', serviceKey: plainKey,
   });
   const applicants = await getJson(`${HOUSING_URL}/ApplyhomeStatSvc/v1/getAPTReqstAreaStat`, {
-    page: 1, perPage: 1000, returnType: 'JSON',
+    page: 1, perPage: 1000, returnType: 'JSON', serviceKey: plainKey,
   });
 
   const savings = toArray(accounts.data).filter((item) => item.DPST_ITEM_NM === '종합저축');
@@ -141,7 +150,7 @@ async function fetchSubscription() {
 
 async function fetchIndex(symbol, name) {
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}`;
-  const result = await getJson(url, { interval: '1d', range: '1d' }, { needsKey: false });
+  const result = await getJson(url, { interval: '1d', range: '1d' });
   const meta = result.chart?.result?.[0]?.meta;
   const value = meta?.regularMarketPrice;
   const previous = meta?.chartPreviousClose ?? meta?.previousClose;
@@ -163,7 +172,7 @@ async function fetchMarket() {
 
 const describe = (error) => {
   const text = [error.message, error.cause?.code ?? error.cause?.message].filter(Boolean).join(' / ');
-  return KEY ? text.replaceAll(KEY, '***').replaceAll(decodeURIComponent(KEY), '***') : text;
+  return KEY ? text.replaceAll(KEY, '***').replaceAll(plainKey, '***') : text;
 };
 
 async function save(name, load) {

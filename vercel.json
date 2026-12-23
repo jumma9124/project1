@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "relay",
+  "regions": ["icn1"],
+  "functions": {
+    "api/public-data.mjs": { "maxDuration": 30 }
+  }
+}
