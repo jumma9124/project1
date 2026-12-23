@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import useMarketData from '../../../hooks/useMarketData';
+import usePublicData from '../../../hooks/usePublicData';
 
 // 공통 스타일 (다른 섹션과 통일)
 const commonStyles = {
@@ -17,8 +17,8 @@ function StocksSection() {
 
   const tabs = ['주식이란?', '수익의 원리', '투자 주의사항'];
 
-  // Yahoo Finance API로 실시간 시장 데이터 가져오기
-  const { marketData: fetchedMarketData, loading: marketLoading, error: marketError } = useMarketData();
+  // 하루 한 번 저장되는 시장 지수
+  const { data: fetchedMarketData, loading: marketLoading } = usePublicData('market');
 
   // 폴백 데이터 (로딩 중이거나 데이터가 없을 때)
   const defaultMarketData = {
@@ -37,8 +37,8 @@ function StocksSection() {
   };
 
   const marketData = fetchedMarketData || defaultMarketData;
-  // 지수를 못 불러오면 훅이 예시 숫자를 돌려주므로 실시간으로 표시하지 않음
-  const isSampleData = !marketLoading && (Boolean(marketError) || !fetchedMarketData);
+  // 지수를 못 불러오면 실제 지수가 아닌 예시 숫자임을 표시
+  const isSampleData = !marketLoading && !fetchedMarketData;
 
   // 시장 날씨 판정 함수
   const getMarketWeather = (changeRate) => {
@@ -56,15 +56,15 @@ function StocksSection() {
     const avgRate = (kospiRate + kosdaqRate) / 2;
 
     if (avgRate >= 1.5) {
-      return '오늘은 어제보다 시장 분위기가 아주 좋네요!';
+      return '전날보다 시장 분위기가 아주 좋네요!';
     } else if (avgRate >= 0.5) {
-      return '오늘은 어제보다 시장 분위기가 좋은 편이에요.';
+      return '전날보다 시장 분위기가 좋은 편이에요.';
     } else if (avgRate >= -0.5) {
-      return '오늘은 어제와 비슷한 시장 분위기예요.';
+      return '전날과 비슷한 시장 분위기예요.';
     } else if (avgRate >= -1.5) {
-      return '오늘은 어제보다 시장 분위기가 조금 안 좋네요.';
+      return '전날보다 시장 분위기가 조금 안 좋네요.';
     } else {
-      return '오늘은 어제보다 시장 분위기가 많이 안 좋아요.';
+      return '전날보다 시장 분위기가 많이 안 좋아요.';
     }
   };
 
@@ -96,12 +96,12 @@ function StocksSection() {
         </p>
       </div>
 
-      {/* ── 오늘의 시장 날씨 ── */}
+      {/* ── 최근 시장 날씨 ── */}
       <div className={`${commonStyles.card} mt-4`}>
         <div className="mb-3">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-bold text-[#3E2C1C] mb-1">🌤️ 오늘의 시장 날씨</h3>
+              <h3 className="text-sm font-bold text-[#3E2C1C] mb-1">🌤️ 최근 시장 날씨</h3>
               <p className="text-xs text-[#8B7E74]">국내 대기업들의 평균 성적표예요</p>
             </div>
             {marketLoading && (
@@ -117,7 +117,7 @@ function StocksSection() {
             )}
             {!marketLoading && !isSampleData && (
               <div className="text-xs text-[#059669]">
-                ✓ 실시간
+                {parseInt(fetchedMarketData.kospi.date.slice(5, 7), 10)}월 {parseInt(fetchedMarketData.kospi.date.slice(8), 10)}일 기준
               </div>
             )}
           </div>

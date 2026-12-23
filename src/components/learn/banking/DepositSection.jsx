@@ -31,6 +31,7 @@ function DepositSection() {
   const fmt = (n) => n.toLocaleString();
 
   // ── API 연동 로직 (인증키 발급 후 활성화 예정) ──
+  // 활성화할 때는 키가 사이트에 노출되지 않도록 scripts/fetch-public-data.mjs 에서 받아 usePublicData로 읽을 것
   /*
   const [topRates, setTopRates] = useState([]);
   const [rateLoading, setRateLoading] = useState(true);

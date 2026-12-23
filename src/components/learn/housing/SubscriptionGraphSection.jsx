@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
-
-const SERVICE_KEY = import.meta.env.VITE_SERVICE_KEY;
+import React, { useState } from 'react';
+import usePublicData from '../../../hooks/usePublicData';
 
 // 공통 스타일
 const commonStyles = {
@@ -9,9 +8,9 @@ const commonStyles = {
 };
 
 function SubscriptionGraphSection() {
-  const [subscriptionData, setSubscriptionData] = useState([]);
-  const [ageData, setAgeData] = useState({});
-  const [loading, setLoading] = useState(true);
+  const { data, loading } = usePublicData('subscription');
+  const subscriptionData = data?.regions ?? [];
+  const ageData = data?.ages ?? {};
   const [selectedInfo, setSelectedInfo] = useState(null);
   const [selectedRegion, setSelectedRegion] = useState(null);
   const [showTitleTip, setShowTitleTip] = useState(false);
@@ -23,60 +22,6 @@ function SubscriptionGraphSection() {
 
   // 특별공급 팝업 상태
   const [selectedSpecial, setSelectedSpecial] = useState(null);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        // 청약통장 통계 데이터
-        const subscriptionUrl = `https://api.odcloud.kr/api/ApplyhomeBnkbStatSvc/v1/getBnkbAcnutAllStat?serviceKey=${SERVICE_KEY}&page=1&perPage=100&returnType=JSON`;
-        const subscriptionResponse = await fetch(subscriptionUrl);
-        if (!subscriptionResponse.ok) throw new Error(`HTTP 에러! 상태: ${subscriptionResponse.status}`);
-        const subscriptionResult = await subscriptionResponse.json();
-        const items = subscriptionResult.data || [];
-        const filtered = items.filter((i) => i.DPST_ITEM_NM === '종합저축');
-        const latestYm = filtered.length > 0 ? filtered[0].DELNG_OCCRRNC_YM : null;
-        const latestData = filtered.filter((i) => i.DELNG_OCCRRNC_YM === latestYm);
-        setSubscriptionData(latestData);
-
-        // 연령대별 청약 신청자 데이터
-        const ageUrl = `https://api.odcloud.kr/api/ApplyhomeStatSvc/v1/getAPTReqstAreaStat?serviceKey=${SERVICE_KEY}&page=1&perPage=1000&returnType=JSON`;
-        const ageResponse = await fetch(ageUrl);
-        if (!ageResponse.ok) throw new Error(`HTTP 에러! 상태: ${ageResponse.status}`);
-        const ageResult = await ageResponse.json();
-        const ageItems = ageResult.data || [];
-
-        // 지역별로 가장 최신 데이터만 필터링
-        const latestByRegion = {};
-        ageItems.forEach(item => {
-          const region = item.SUBSCRPT_AREA_CODE_NM;
-          if (!latestByRegion[region] || item.STAT_DE > latestByRegion[region].STAT_DE) {
-            latestByRegion[region] = item;
-          }
-        });
-
-        // 각 지역의 연령대별 순위 계산
-        const processedAgeData = {};
-        Object.keys(latestByRegion).forEach(region => {
-          const data = latestByRegion[region];
-          const ages = [
-            { label: '30대 이하', value: data.AGE_30 || 0 },
-            { label: '40대', value: data.AGE_40 || 0 },
-            { label: '50대', value: data.AGE_50 || 0 },
-            { label: '60대 이상', value: data.AGE_60 || 0 }
-          ].sort((a, b) => b.value - a.value);
-
-          processedAgeData[region] = ages;
-        });
-
-        setAgeData(processedAgeData);
-      } catch (error) {
-        console.error('API 연동 실패:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchData();
-  }, []);
 
   // 청약 가점 계산 함수
   const calculateScore = () => {
@@ -117,7 +62,11 @@ function SubscriptionGraphSection() {
           )}
           <div className="flex justify-between items-end">
             <h3 className={commonStyles.title}>지역별 청약 대기 줄서기 현황</h3>
-            <span className="text-[10px] text-gray-400">단위: 만 명</span>
+            <span className="text-[10px] text-gray-400">
+              {subscriptionData.length > 0 &&
+                `${subscriptionData[0].DELNG_OCCRRNC_YM.slice(0, 4)}년 ${parseInt(subscriptionData[0].DELNG_OCCRRNC_YM.slice(4), 10)}월 기준 · `}
+              단위: 만 명
+            </span>
           </div>
 
           {loading ? (
@@ -218,7 +167,7 @@ function SubscriptionGraphSection() {
                               ))}
                             </div>
                           ) : (
-                            <p className="text-xs text-gray-400">연령대별 데이터를 불러오는 중이에요...</p>
+                            <p className="text-xs text-gray-400">연령대별 데이터를 불러올 수 없어요.</p>
                           )}
                         </div>
                       );

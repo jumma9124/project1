@@ -8,19 +8,4 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
-  server: {
-    proxy: {
-      '/finlifeapi': {
-        target: 'https://finlife.fss.or.kr',
-        changeOrigin: true,
-        secure: true,
-      },
-      '/api/yahoo': {
-        target: 'https://query1.finance.yahoo.com',
-        changeOrigin: true,
-        secure: true,
-        rewrite: (path) => path.replace(/^\/api\/yahoo/, ''),
-      },
-    },
-  },
 });
