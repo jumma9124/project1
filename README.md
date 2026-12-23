@@ -35,7 +35,7 @@
 | **Routing** | React Router DOM 7.13.0 |
 | **Storage** | Firebase Storage |
 | **PDF 생성** | jsPDF, html2canvas |
-| **배포** | GitHub Pages (gh-pages) |
+| **배포** | GitHub Actions → GitHub Pages (gh-pages 브랜치) |
 
 ---
 
@@ -101,7 +101,7 @@ src/
 │       └── economyData.js           # 경제 환경 데이터 (27-28)
 │
 ├── hooks/
-│   └── useMarketData.js             # Yahoo Finance 실시간 데이터 훅
+│   └── usePublicData.js             # 매일 저장되는 데이터를 읽는 훅
 │
 └── pages/
     ├── main/
@@ -185,46 +185,13 @@ src/
 
 ## API 연동 현황
 
-### 1. 공공데이터포털 API (활성)
+공공데이터와 시장 지수는 GitHub Actions가 매일 18:37(한국 시간)에 받아 저장하고 사이트를 다시 배포합니다. 자세한 내용은 [docs/API_LIST.md](docs/API_LIST.md)에 있습니다.
 
-#### ISA 정보 API
-- **사용처**: `ISASection.jsx` (10번 ISA)
-- **Endpoint**: `https://apis.data.go.kr/1160100/GetISAInfoService_V2`
-- **기능**: ISA MP 수익률 TOP5, 업권별 가입현황
-
-#### 청약 통계 API
-- **사용처**: `SubscriptionGraphSection.jsx` (25번 주택청약)
-- **Endpoint**: `https://api.odcloud.kr/api/ApplyhomeBnkbStatSvc/v1/getBnkbAcnutAllStat`
-- **기능**: 청약통장 현황, 지역별 청약 신청 통계
-
-#### 저축은행 금융 API
-- **사용처**: `CMASection.jsx` (11번 CMA)
-- **Endpoint**: `https://apis.data.go.kr/B190017/service/GetSavingsBankFinanceService`
-- **기능**: CMA/파킹통장 금리 TOP5
-
-### 2. Yahoo Finance API (활성)
-- **사용처**: `StocksSection.jsx` (18번 주식)
-- **Endpoint**: `https://query1.finance.yahoo.com/v8/finance/chart/{symbol}`
-- **기능**: 코스피(^KS11), 코스닥(^KQ11) 실시간 지수
-- **프록시**: Vite 개발서버 `/api/yahoo/` 경유
-
-### 3. 금융감독원 FinLife API (비활성)
-- **사용처**: `DepositSection.jsx` (6번 예금)
-- **Endpoint**: `https://finlife.fss.or.kr/depositProductsSearch.json`
-- **상태**: 주석 처리 (API 인증키 활성화 대기)
+- 인증키는 저장소의 Settings > Secrets and variables > Actions에 `PUBLIC_DATA_KEY`로 보관합니다. 소스코드와 사이트 파일에는 포함되지 않습니다.
+- 바로 업데이트하려면 Actions 탭에서 "데이터 업데이트와 배포"를 직접 실행합니다.
+- 금융감독원 FinLife API(6번 예금)는 인증키 활성화 대기로 비활성 상태입니다.
 
 ---
-
-## 인증 키 정보
-
-### .env 파일 설정
-```env
-VITE_FINLIFE_API_KEY=06b3477db7333064915456425b02c1111869ed411d0c1b277de5d212ea7464be
-VITE_SERVICE_KEY=06b3477db7333064915456425b02c1111869ed411d0c1b277de5d212ea7464be
-```
-- `VITE_SERVICE_KEY`: ISASection, CMASection, SubscriptionGraphSection에서 사용
-- `VITE_FINLIFE_API_KEY`: DepositSection (FinLife API 활성화 후 사용 예정)
-- 모든 API 키는 환경변수로 관리 (소스코드 내 하드코딩 없음)
 
 ### Firebase Storage
 - **Bucket**: `project1-13bc0.firebasestorage.app`
@@ -232,22 +199,15 @@ VITE_SERVICE_KEY=06b3477db7333064915456425b02c1111869ed411d0c1b277de5d212ea7464b
 
 ---
 
-## 동영상 URL (Firebase Storage)
+## 동영상 파일
 
-### ISA (10번)
-```
-https://firebasestorage.googleapis.com/v0/b/project1-13bc0.firebasestorage.app/o/project1%2Fvideo%2FFirefly%20%5B%ED%99%94%EB%A9%B4%20%EA%B5%AC%EC%84%B1%EC%95%88%5D%20ISA%20%27%EB%A7%88%EB%B2%95%20%EB%B0%94%EA%B5%AC%EB%8B%88%27%20%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98__%EC%A7%80%ED%95%98%EC%B2%A0%EC%9D%B4%EB%82%98%20%EB%B2%84%EC%8A%A4%EC%97%90%EC%84%9C%20%EC%98%86%20%EC%82%AC%EB%9E%8C%EC%9D%B4%20%EB%B4%90%EB%8F%84%20%EA%B8%88%EC%9C%B5%20%EA%B3%B5%EB%B6%80%EA%B0%80%20%EC%95%84%EB%8B%88%EB%9D%BC%20%EA%B7%80%EC%97%AC%EC%9A%B4%20%EC%9B%B9%ED%88%B0%EC%9D%B4%EB%82%98%20%EC%BA%90%EB%A6%AD%ED%84%B0%20%EC%98%81%EC%83%81%EC%9D%84%20%EB%B3%B4%EB%8A%94%20%EA%B2%83%EC%B2%98%EB%9F%BC%20%EB%8A%90%EA%BB%B4%EC%A7%80%EA%B2%8C%20%ED%95%98%EB%8A%94%20.mp4?alt=media&token=60829299-a007-493d-aa45-b6b046feb271
-```
+앱에 포함된 파일을 사용합니다 (`public/videos/`). 소리 없이 자막으로 설명하며, 오른쪽 위는 수어 영상을 넣을 자리로 비워 두었습니다.
 
-### CMA/파킹통장 (11번)
-```
-https://firebasestorage.googleapis.com/v0/b/project1-13bc0.firebasestorage.app/o/project1%2Fvideo%2FCMA_Parking_Account_Video_Concept.mp4?alt=media&token=c5b908d4-93b4-4a98-a834-98f604c3b218
-```
-
-### 주택청약 (25번)
-```
-https://firebasestorage.googleapis.com/v0/b/project1-13bc0.firebasestorage.app/o/project1%2Fvideo%2FHousing_Subscription_Animation_Concept.mp4?alt=media&token=24fd9b64-6785-43d8-b72c-7bed1ba70387
-```
+| 용어 | 파일 |
+|------|------|
+| ISA (10번) | `isa-basket.mp4` |
+| CMA/파킹통장 (11번) | `cma-parking.mp4` |
+| 주택청약 (25번) | `housing-subscription.mp4` |
 
 ---
 
@@ -274,7 +234,7 @@ https://firebasestorage.googleapis.com/v0/b/project1-13bc0.firebasestorage.app/o
 - [x] 신용점수 게이지 차트 (12번)
 - [x] 대출 상환 계산기 (14번)
 - [x] DSR 계산기 (17번)
-- [x] 주식 시장 실시간 지수 (18번)
+- [x] 주식 시장 지수 (매일 업데이트) (18번)
 - [x] 배당금 계산기 (21번)
 - [x] 전세 vs 월세 시뮬레이터 (22번)
 - [x] 등기부등본 위험 단어 찾기 (23번)
@@ -289,7 +249,7 @@ https://firebasestorage.googleapis.com/v0/b/project1-13bc0.firebasestorage.app/o
 - [x] GitHub Pages 배포 설정
 - [x] BrowserRouter → HashRouter 전환 (새로고침 404 해결)
 - [x] 코드 스플리팅 (React.lazy + Suspense) — 번들 1,222KB → 233KB (80% 감소)
-- [x] Production CORS 프록시 (allorigins.win) 적용 — Yahoo Finance API 배포 환경 대응
+- [x] 매일 자동 데이터 업데이트와 배포 (GitHub Actions)
 
 ### 보안
 - [x] API 키 전체 환경변수(.env)로 이동 (소스코드 내 하드코딩 제거)
@@ -325,16 +285,13 @@ npm run dev
 
 # 빌드
 npm run build
-
-# GitHub Pages 배포
-npm run deploy
 ```
 
-### 환경 변수 설정
-`.env` 파일 생성:
-```env
-VITE_FINLIFE_API_KEY=your_api_key_here
-```
+### 데이터 받아 보기 (선택)
+`.env` 파일에 `PUBLIC_DATA_KEY=발급받은_인증키`를 넣고 `npm run data`를 실행하면 `public/data/`에 저장됩니다.
+
+### 배포
+`main`에 병합하면 자동으로 배포됩니다.
 
 ---
 

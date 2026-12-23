@@ -1,0 +1,67 @@
+name: 데이터 업데이트와 배포
+
+on:
+  schedule:
+    - cron: '37 9 * * *' # 매일 18:37 (한국 시간), 장 마감 이후
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: site-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: 지금 배포된 사이트 가져오기
+        run: |
+          git fetch --depth=1 origin gh-pages
+          git worktree add -B gh-pages "$RUNNER_TEMP/site" FETCH_HEAD
+
+      - name: 새 데이터 받기
+        env:
+          PUBLIC_DATA_KEY: ${{ secrets.PUBLIC_DATA_KEY }}
+          DATA_RELAY_URL: https://project1-inky-tau.vercel.app
+          PREVIOUS_DATA: ${{ runner.temp }}/site/data
+          ALLOW_FAILURE: ${{ github.event_name == 'pull_request' && '1' || '0' }}
+        run: node scripts/fetch-public-data.mjs
+
+      - run: npm run build
+
+      # 여기부터는 실제 배포 (PR에서는 건너뜀)
+      - name: 배포
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          find "$RUNNER_TEMP/site" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r dist/. "$RUNNER_TEMP/site/"
+          touch "$RUNNER_TEMP/site/.nojekyll"
+          cd "$RUNNER_TEMP/site"
+          git add -A
+          if git diff --cached --quiet; then
+            echo '바뀐 내용 없음'
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "사이트 업데이트 $(TZ=Asia/Seoul date +%F)"
+          git push origin gh-pages
+          # GITHUB_TOKEN으로 올린 커밋은 Pages 빌드를 시작하지 않으므로 직접 요청
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

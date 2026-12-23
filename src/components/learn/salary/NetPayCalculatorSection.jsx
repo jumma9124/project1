@@ -4,16 +4,16 @@ const commonStyles = {
   card: "bg-white rounded-[2.5rem] p-6 shadow-sm border border-[#FFEDD5]/30",
 };
 
-// 4대 보험 요율 (2024 근로자 부담분)
+// 4대 보험 요율 (2026 근로자 부담분)
 const RATES = {
-  국민연금: 0.045,
-  건강보험: 0.03545,
-  장기요양보험율: 0.1295, // 건강보험료의 12.95%
+  국민연금: 0.0475,
+  건강보험: 0.03595,
+  장기요양보험율: 0.1314, // 건강보험료의 13.14%
   고용보험: 0.009,
 };
 
-// 국민연금 기준소득월액 상한
-const PENSION_CAP = 5_900_000;
+// 국민연금 기준소득월액 상한 (2026.7 ~ 2027.6, 매년 7월 조정)
+const PENSION_CAP = 6_590_000;
 
 // 근로소득간이세액표 기반 소득세 추정 (본인 1인 기준)
 function estimateIncomeTax(monthlySalary) {
@@ -93,9 +93,9 @@ function NetPayCalculatorSection() {
     const 지방소득세 = Math.round(소득세 * 0.1);
 
     const items = [
-      { name: '국민연금', amount: 국민연금, tip: '월급의 4.5%를 내고, 회사도 같은 금액을 내줘요.' },
-      { name: '건강보험', amount: 건강보험, tip: '월급의 3.545%를 내고, 회사가 절반 부담해요.' },
-      { name: '장기요양보험', amount: 장기요양보험, tip: '건강보험료의 12.95%를 추가로 내요.' },
+      { name: '국민연금', amount: 국민연금, tip: '월급의 4.75%를 내고, 회사도 같은 금액을 내줘요.' },
+      { name: '건강보험', amount: 건강보험, tip: '월급의 3.595%를 내고, 회사도 같은 금액을 내줘요.' },
+      { name: '장기요양보험', amount: 장기요양보험, tip: '건강보험료의 13.14%를 추가로 내요.' },
       { name: '고용보험', amount: 고용보험, tip: '월급의 0.9%를 내요.' },
       { name: '소득세', amount: 소득세, tip: '근로소득간이세액표 기준, 본인 1인 공제 적용 예상 금액이에요.' },
       { name: '지방소득세', amount: 지방소득세, tip: '소득세의 10%예요.' },

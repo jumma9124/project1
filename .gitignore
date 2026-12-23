@@ -4,6 +4,9 @@ node_modules/
 # Build output
 dist/
 
+# 자동으로 받아 오는 데이터 (scripts/fetch-public-data.mjs)
+public/data/
+
 # Environment files
 .env
 .env.local

@@ -1,7 +1,5 @@
-import React, { useState, useEffect } from 'react';
-
-const SERVICE_KEY = import.meta.env.VITE_SERVICE_KEY;
-const BASE_URL = 'https://apis.data.go.kr/1160100/GetISAInfoService_V2';
+import React from 'react';
+import usePublicData from '../../../hooks/usePublicData';
 
 // 공통 스타일
 const commonStyles = {
@@ -16,75 +14,9 @@ function ISASection({
   setShowTaxTip,
   onTipOpen
 }) {
-  const [profitRateData, setProfitRateData] = useState([]);
-  const [joinStatusData, setJoinStatusData] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        // ISA MP 대표수익률 데이터 (최근 1년 기준)
-        const profitUrl = `${BASE_URL}/getMPBenefitRateInfo_V2?serviceKey=${SERVICE_KEY}&pageNo=1&numOfRows=1000&resultType=json`;
-        const profitResponse = await fetch(profitUrl);
-        if (!profitResponse.ok) throw new Error(`HTTP 에러! 상태: ${profitResponse.status}`);
-        const profitResult = await profitResponse.json();
-
-        const profitItems = profitResult.response?.body?.items?.item || [];
-        const profitArray = Array.isArray(profitItems) ? profitItems : [profitItems];
-
-        // 최근 1년 수익률만 필터링하고, 회사별로 그룹화
-        const companyProfits = {};
-        profitArray.forEach(item => {
-          if (item.trm === '1년' && item.cmpyNm) {
-            if (!companyProfits[item.cmpyNm] || parseFloat(item.bnfRt || 0) > parseFloat(companyProfits[item.cmpyNm].bnfRt || 0)) {
-              companyProfits[item.cmpyNm] = item;
-            }
-          }
-        });
-
-        // 수익률 높은 순으로 정렬
-        const sortedProfits = Object.values(companyProfits)
-          .sort((a, b) => parseFloat(b.bnfRt || 0) - parseFloat(a.bnfRt || 0))
-          .slice(0, 5);
-
-        setProfitRateData(sortedProfits);
-
-        // ISA 가입현황 데이터
-        const joinUrl = `${BASE_URL}/getJoinStatus_V2?serviceKey=${SERVICE_KEY}&pageNo=1&numOfRows=1000&resultType=json`;
-        const joinResponse = await fetch(joinUrl);
-        if (!joinResponse.ok) throw new Error(`HTTP 에러! 상태: ${joinResponse.status}`);
-        const joinResult = await joinResponse.json();
-
-        const joinItems = joinResult.response?.body?.items?.item || [];
-        const joinArray = Array.isArray(joinItems) ? joinItems : [joinItems];
-
-        // 최신 데이터만 필터링하고 업권별로 합산
-        const latestDate = joinArray.length > 0 ? joinArray[0].basDt : null;
-        const latestJoinData = joinArray.filter(item => item.basDt === latestDate);
-
-        const ctgSummary = {};
-        latestJoinData.forEach(item => {
-          const ctg = item.ctg || '기타';
-          if (!ctgSummary[ctg]) {
-            ctgSummary[ctg] = { ctg, jnpnCnt: 0, invAmt: 0, basDt: item.basDt };
-          }
-          ctgSummary[ctg].jnpnCnt += parseInt(item.jnpnCnt || 0);
-          ctgSummary[ctg].invAmt += parseInt(item.invAmt || 0);
-        });
-
-        // 가입자 수 기준으로 내림차순 정렬
-        const sortedJoinData = Object.values(ctgSummary)
-          .sort((a, b) => b.jnpnCnt - a.jnpnCnt);
-
-        setJoinStatusData(sortedJoinData);
-      } catch (error) {
-        console.error('ISA API 연동 실패:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchData();
-  }, []);
+  const { data, loading } = usePublicData('isa');
+  const profitRateData = data?.profitRates ?? [];
+  const joinStatusData = data?.joinStatus ?? [];
 
   const handleBodyClick = () => {
     setShowTaxTip(false);

@@ -1,8 +1,5 @@
-import React, { useState, useEffect } from 'react';
-
-const SERVICE_KEY = import.meta.env.VITE_SERVICE_KEY;
-const BASE_URL =
-  'https://apis.data.go.kr/B190017/service/GetSavingsBankFinanceService/getFinanceStateList';
+import React, { useState } from 'react';
+import usePublicData from '../../../hooks/usePublicData';
 
 const commonStyles = {
   card: "bg-white rounded-[2.5rem] p-6 shadow-sm border border-[#FFEDD5]/30",
@@ -15,8 +12,8 @@ function CMASection() {
   const [amount, setAmount] = useState(1_000_000);
 
   // CMA 금리 데이터
-  const [cmaData, setCmaData] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { data, loading } = usePublicData('cma');
+  const cmaData = data ?? [];
 
   // 평균 금리 계산용
   const avgCmaRate = cmaData.length > 0
@@ -29,34 +26,6 @@ function CMASection() {
   const dailyInterestNormal = Math.round((amount * (normalRate / 100)) / 365);
   const dailyInterestCMA = Math.round((amount * (avgCmaRate / 100)) / 365);
   const dailyDifference = dailyInterestCMA - dailyInterestNormal;
-
-  useEffect(() => {
-    const fetchCMAData = async () => {
-      try {
-        const countUrl = `${BASE_URL}?serviceKey=${SERVICE_KEY}&resultType=json&numOfRows=1&pageNo=1`;
-        const countRes = await fetch(countUrl);
-        if (!countRes.ok) throw new Error(`HTTP 에러! 상태: ${countRes.status}`);
-        const countResult = await countRes.json();
-        const totalCount = countResult.getFinanceStateList?.totalCount || 0;
-
-        const lastPage = Math.ceil(totalCount / 10);
-        const targetPage = totalCount % 10 !== 0 && lastPage > 1 ? lastPage - 1 : lastPage;
-        const url = `${BASE_URL}?serviceKey=${SERVICE_KEY}&resultType=json&numOfRows=10&pageNo=${targetPage}`;
-        const response = await fetch(url);
-        if (!response.ok) throw new Error(`HTTP 에러! 상태: ${response.status}`);
-
-        const result = await response.json();
-        const items = result.getFinanceStateList?.item || [];
-        items.sort((a, b) => parseFloat(b.dpsAvgIrt) - parseFloat(a.dpsAvgIrt));
-        setCmaData(items.slice(0, 5)); // 상위 5개만
-      } catch (error) {
-        console.error('CMA API 연동 실패:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchCMAData();
-  }, []);
 
   return (
     <div className="px-6 mt-6 pb-10">
@@ -168,7 +137,7 @@ function CMASection() {
 
         {/* 차이 강조 */}
         <div className="mt-4 bg-[#FFF9F0] rounded-xl p-3 border border-[#FFEDD5]/50 text-center">
-          <p className="text-[10px] text-[#4A3F35] mb-1">CMA가 <span className="font-bold text-[#FF8A00]">{((avgCmaRate / normalRate) * 100).toFixed(0)}배</span> 더 많은 이자를 줘요!</p>
+          <p className="text-[10px] text-[#4A3F35] mb-1">CMA가 <span className="font-bold text-[#FF8A00]">{(avgCmaRate / normalRate).toFixed(0)}배</span> 더 많은 이자를 줘요!</p>
           <p className="text-[14px] font-bold text-[#FF8A00]">+{fmt(Math.round(amount * ((avgCmaRate - normalRate) / 100)))}원 더 받아요</p>
         </div>
       </div>
@@ -256,7 +225,7 @@ function CMASection() {
           <div className="flex items-start gap-2">
             <span className="text-[#FF8A00] font-bold text-sm shrink-0">TIP 4</span>
             <p className="text-[11px] text-[#4A3F35] leading-relaxed">
-              증권사 CMA는 <span className="font-bold">예금자 보호(5천만 원)</span>가 안 되니, 안전한 곳을 선택하세요!
+              증권사 CMA는 <span className="font-bold">예금자 보호(1억 원)</span>가 안 되니, 안전한 곳을 선택하세요!
             </p>
           </div>
         </div>
