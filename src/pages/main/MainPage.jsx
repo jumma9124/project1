@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { searchTerms, termOfTheDay } from '../../data/collections';
+import { collections, searchTerms, termOfTheDay } from '../../data/collections';
+import contentData from '../../data/contentData';
+import { getViewedTerms } from '../../utils/viewedTerms';
 
 const menus = [
   { label: '경제용어', icon: '📖', path: '/learn', color: 'bg-[#FFF3D6] border-[#FFE4A8] active:bg-[#FFE9B8]' },
@@ -11,6 +13,15 @@ const menus = [
   { label: '최신 숫자', icon: '📊', path: '/menu/latest', color: 'bg-[#FDEFD9] border-[#F7DDB3] active:bg-[#FAE5C4]' },
 ];
 
+const situations = [
+  { name: 'first-salary', icon: '💰' },
+  { name: 'save-money', icon: '🐷' },
+  { name: 'borrow', icon: '🏦' },
+  { name: 'start-investing', icon: '🌱' },
+];
+
+const totalTerms = Object.keys(contentData).length;
+
 function MainPage() {
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
@@ -18,6 +29,8 @@ function MainPage() {
   const searching = query.trim() !== '';
   const results = searchTerms(query);
   const today = termOfTheDay();
+  const viewed = getViewedTerms().filter((id) => contentData[id]);
+  const lastViewed = viewed.at(-1);
 
   return (
     <div className="min-h-screen bg-[#FFF8F0] flex flex-col max-w-screen-sm mx-auto px-5 pb-10">
@@ -82,6 +95,43 @@ function MainPage() {
               </button>
             ))}
           </nav>
+
+          {lastViewed && (
+            <button
+              onClick={() => navigate(`/learn/${lastViewed}`)}
+              className="mt-8 w-full text-left p-5 bg-white rounded-2xl border border-[#E8DDD3] active:bg-[#FFF3D6] transition-colors"
+            >
+              <span className="flex items-baseline justify-between gap-3">
+                <span className="text-base text-[#3E2C1C]">이어서 보기: {contentData[lastViewed].name}</span>
+                <span className="shrink-0 text-xs text-[#8B7E74]">
+                  {totalTerms}개 중 {viewed.length}개 봤어요
+                </span>
+              </span>
+              <span className="block mt-3 h-2 rounded-full bg-[#FFEDD5] overflow-hidden">
+                <span
+                  className="block h-full rounded-full bg-[#FF8A00]"
+                  style={{ width: `${(viewed.length / totalTerms) * 100}%` }}
+                />
+              </span>
+            </button>
+          )}
+
+          <section className="mt-8">
+            <h2 className="text-base text-[#3E2C1C]">지금 어떤 상황인가요?</h2>
+            <ul className="mt-3 flex flex-col gap-2">
+              {situations.map(({ name, icon }) => (
+                <li key={name}>
+                  <button
+                    onClick={() => navigate(`/menu/${name}`)}
+                    className="w-full text-left px-4 py-3 bg-white rounded-xl border border-[#E8DDD3] active:bg-[#FFF3D6] transition-colors flex items-center gap-3"
+                  >
+                    <span className="text-xl" aria-hidden="true">{icon}</span>
+                    <span className="text-sm text-[#3E2C1C]">{collections[name].title}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
         </>
       )}
     </div>
