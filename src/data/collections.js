@@ -45,6 +45,53 @@ export const collections = {
       { id: 25, label: '지역별 청약통장 현황' },
     ],
   },
+  'first-salary': {
+    title: '첫 월급을 받았어요',
+    description: '월급이 들어오면 이 순서로 살펴보세요.',
+    numbered: true,
+    items: [
+      { id: 1, label: '월급 명세서 읽기' },
+      { id: 2, label: '실제로 받는 돈 계산하기' },
+      { id: 5, label: '나가는 돈 나누기' },
+      { id: 11, label: '남는 돈 잠시 넣어두기' },
+      { id: 7, label: '매달 조금씩 모으기' },
+    ],
+  },
+  'save-money': {
+    title: '목돈을 모으고 싶어요',
+    description: '안전하게 모으는 방법부터 알아보세요.',
+    numbered: true,
+    items: [
+      { id: 7, label: '매달 모으기' },
+      { id: 6, label: '한 번에 맡기기' },
+      { id: 8, label: '이자가 붙는 방식 비교하기' },
+      { id: 9, label: '이자에 붙는 세금 줄이기' },
+      { id: 10, label: '여러 상품을 한 계좌에 담기' },
+    ],
+  },
+  borrow: {
+    title: '돈을 빌려야 해요',
+    description: '빌리기 전에 꼭 확인하세요.',
+    numbered: true,
+    items: [
+      { id: 12, label: '내 신용점수 알기' },
+      { id: 15, label: '대출 종류 비교하기' },
+      { id: 17, label: '얼마나 빌릴 수 있는지 보기' },
+      { id: 14, label: '매달 갚을 돈 계산하기' },
+      { id: 16, label: '마이너스통장 이자 알기' },
+    ],
+  },
+  'start-investing': {
+    title: '투자를 시작하고 싶어요',
+    description: '원금을 잃을 수 있으니 차근차근 알아보세요.',
+    numbered: true,
+    items: [
+      { id: 18, label: '주식이 무엇인지 알기' },
+      { id: 19, label: '채권과 비교하기' },
+      { id: 20, label: '여러 종목에 나눠 투자하기' },
+      { id: 21, label: '배당금 받기' },
+    ],
+  },
 };
 
 const normalize = (text) => text.toLowerCase().replace(/\s+/g, '');

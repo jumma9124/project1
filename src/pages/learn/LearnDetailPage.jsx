@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import { useParams } from 'react-router-dom';
 import LearnDetailLayout from './LearnDetailLayout';
 import contentData from '../../data/contentData';
+import { markTermViewed } from '../../utils/viewedTerms';
 
 // lazy import: 각 섹션 컴포넌트를 필요할 때만 로드
 const sectionComponents = {
@@ -50,6 +51,10 @@ function LearnDetailPage() {
   const [showIsaIndustryTip, setShowIsaIndustryTip] = React.useState(false);
   const [showIsaGraphTaxTip, setShowIsaGraphTaxTip] = React.useState(false);
   const [showIsaWarning, setShowIsaWarning] = React.useState(false);
+
+  React.useEffect(() => {
+    if (item) markTermViewed(Number(id));
+  }, [id, item]);
 
   // video 객체 — videoUrl이 있으면 재생, 없으면 준비중 placeholder 표시
   const video = item
