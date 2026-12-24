@@ -91,7 +91,7 @@ function ISASection({
                     세금혜택 알아보기
                   </button>
                   {showTaxTip && (
-                    <div className="absolute bottom-full right-0 mb-2 bg-[#4A3F35] rounded-lg px-3 py-2 whitespace-nowrap z-10">
+                    <div className="absolute bottom-full right-0 mb-2 bg-[#4A3F35] rounded-lg px-3 py-2 w-max max-w-[240px] z-10">
                       <p className="text-[11px] text-white tracking-tighter">
                         ISA는 수익에서 손실을 뺀 '순수익'에 대해서만 세금을 계산해서 훨씬 유리해요!
                       </p>

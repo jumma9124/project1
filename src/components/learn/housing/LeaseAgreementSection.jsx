@@ -18,7 +18,7 @@ function LeaseAgreementSection() {
   const hotspotData = {
     amount: {
       title: '계약 금액',
-      description: '보증금과 월세를 정확히 기재했는지 확인하세요. 계약서와 등기부등본의 금액이 일치해야 합니다!',
+      description: '보증금과 월세를 정확히 기재했는지 확인하세요. 계약서의 집주인 이름과 집 주소가 등기부등본과 같은지도 꼭 보세요!',
     },
     period: {
       title: '계약 기간',
@@ -57,11 +57,14 @@ function LeaseAgreementSection() {
   ];
 
   // 특약 복사 함수
-  const copyClause = (content, id) => {
-    navigator.clipboard.writeText(content).then(() => {
+  const copyClause = async (content, id) => {
+    try {
+      await navigator.clipboard.writeText(content);
       setCopiedClause(id);
       setTimeout(() => setCopiedClause(null), 2000);
-    });
+    } catch {
+      alert('복사하지 못했어요. 아래 글을 길게 눌러 직접 복사해 주세요.');
+    }
   };
 
   // 체크리스트 토글

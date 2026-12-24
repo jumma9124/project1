@@ -24,78 +24,8 @@ const interestData = periods.map(({ label, months }) => {
 
 const maxGross = interestData[interestData.length - 1].gross;
 
-// ── 금융감독원 금융상품통합비교공시 API (Vite 프록시 경유) ──
-const FINLIFE_BASE = '/finlifeapi';
-
 function DepositSection() {
   const fmt = (n) => n.toLocaleString();
-
-  // ── API 연동 로직 (인증키 발급 후 활성화 예정) ──
-  // 활성화할 때는 키가 사이트에 노출되지 않도록 scripts/fetch-public-data.mjs 에서 받아 usePublicData로 읽을 것
-  /*
-  const [topRates, setTopRates] = useState([]);
-  const [rateLoading, setRateLoading] = useState(true);
-  const [rateError, setRateError] = useState(false);
-
-  useEffect(() => {
-    const fetchDepositRates = async () => {
-      try {
-        const apiKey = import.meta.env.VITE_FINLIFE_API_KEY;
-        if (!apiKey) {
-          setRateError(true);
-          return;
-        }
-
-        const url = `${FINLIFE_BASE}/depositProductsSearch.json?auth=${apiKey}&topFinGrpNo=020000&pageNo=1`;
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-
-        const baseList = data.result?.baseList || [];
-        const optionList = data.result?.optionList || [];
-
-        const baseMap = {};
-        baseList.forEach((b) => {
-          baseMap[`${b.fin_co_no}_${b.fin_prdt_cd}`] = b;
-        });
-
-        const filtered = optionList
-          .filter((o) => String(o.save_trm) === '12' && o.intr_rate2 != null)
-          .sort((a, b) => parseFloat(b.intr_rate2) - parseFloat(a.intr_rate2));
-
-        const seen = new Set();
-        const unique = [];
-        for (const opt of filtered) {
-          const base = baseMap[`${opt.fin_co_no}_${opt.fin_prdt_cd}`];
-          const bankName = base?.kor_co_nm || '알 수 없음';
-          if (!seen.has(bankName)) {
-            seen.add(bankName);
-            unique.push({
-              bank: bankName,
-              product: base?.fin_prdt_nm || '',
-              baseRate: parseFloat(opt.intr_rate || 0),
-              topRate: parseFloat(opt.intr_rate2 || 0),
-            });
-          }
-          if (unique.length >= 5) break;
-        }
-
-        setTopRates(unique);
-      } catch (err) {
-        console.error('정기예금 API 연동 실패:', err);
-        setRateError(true);
-      } finally {
-        setRateLoading(false);
-      }
-    };
-
-    fetchDepositRates();
-  }, []);
-
-  const maxTopRate = topRates.length > 0
-    ? Math.max(...topRates.map((d) => d.topRate))
-    : 0;
-  */
 
   return (
     <div className="px-6 mt-6 pb-10">
@@ -134,14 +64,20 @@ function DepositSection() {
         </div>
       </div>
 
-      {/* ── 실시간 정기예금 금리 TOP 5 ── */}
+      {/* ── 예금 금리 비교 링크 ── */}
       <div className={`${commonStyles.card} mt-4`}>
-        <h3 className="text-sm font-bold text-[#4A3F35] mb-1">12개월 정기예금 금리 TOP 5</h3>
-        <p className="text-[11px] text-[#8B7E74] mb-4">최고 우대금리 기준, 은행권</p>
-
-        <div className="py-8 text-center">
-          <p className="text-xs text-[#8B7E74]">금리 데이터를 불러올 수 없어요.</p>
-        </div>
+        <h3 className="text-sm font-bold text-[#4A3F35] mb-1">은행별 예금 금리 비교하기</h3>
+        <p className="text-xs text-[#8B7E74] leading-relaxed mb-4">
+          금융감독원의 '금융상품한눈에'에서 지금 금리를 한 번에 비교할 수 있어요.
+        </p>
+        <a
+          href="https://finlife.fss.or.kr/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block w-full py-3 rounded-xl bg-[#2563EB] text-white text-sm text-center"
+        >
+          금융상품한눈에 열기
+        </a>
       </div>
 
       {/* ── 기간별 이자 막대 그래프 ── */}

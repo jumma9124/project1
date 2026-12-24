@@ -28,6 +28,9 @@ function PropertyRegisterSection() {
   const safetyRatio = calculateSafetyRatio();
 
   const getSafetyLevel = () => {
+    if (marketPrice === 0) {
+      return { level: '-', color: '#6B7280', message: '매매 시세를 먼저 적어 주세요.', icon: '✏️' };
+    }
     if (safetyRatio <= 70) {
       return {
         level: '안전',
@@ -233,7 +236,7 @@ function PropertyRegisterSection() {
               <input
                 type="number"
                 value={marketPrice}
-                onChange={(e) => setMarketPrice(Number(e.target.value))}
+                onChange={(e) => setMarketPrice(Math.max(0, Number(e.target.value)))}
                 onFocus={(e) => e.target.select()}
                 className="w-full px-3 py-2 text-sm border border-[#E8DDD3] rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400 mt-1"
               />
@@ -246,7 +249,7 @@ function PropertyRegisterSection() {
               <input
                 type="number"
                 value={mortgageAmount}
-                onChange={(e) => setMortgageAmount(Number(e.target.value))}
+                onChange={(e) => setMortgageAmount(Math.max(0, Number(e.target.value)))}
                 onFocus={(e) => e.target.select()}
                 className="w-full px-3 py-2 text-sm border border-[#E8DDD3] rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-orange-400 mt-1"
               />
@@ -259,7 +262,7 @@ function PropertyRegisterSection() {
               <input
                 type="number"
                 value={myDeposit}
-                onChange={(e) => setMyDeposit(Number(e.target.value))}
+                onChange={(e) => setMyDeposit(Math.max(0, Number(e.target.value)))}
                 onFocus={(e) => e.target.select()}
                 className="w-full px-3 py-2 text-sm border border-[#E8DDD3] rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 mt-1"
               />

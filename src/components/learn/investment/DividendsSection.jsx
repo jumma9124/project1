@@ -15,7 +15,7 @@ function DividendsSection() {
 
   const tabs = ['배당이란?', '배당금 언제받죠?', '배당주 고르는 법'];
 
-  // 대표 배당주 데이터 (실제로는 API에서 가져와야 함)
+  // 배당 계산 예시 (주가와 배당금은 지금 값이 아님)
   const dividendStocks = {
     samsung: {
       name: '삼성전자',
@@ -185,11 +185,11 @@ function DividendsSection() {
                   <span className="text-2xl">🇰🇷</span>
                   <div>
                     <h4 className="text-sm font-bold text-[#2563EB] mb-1">
-                      한국 기업 (대부분)
+                      한국 기업
                     </h4>
                     <p className="text-xs text-[#5C4A3A] leading-relaxed">
                       <span className="font-bold text-[#2563EB]">1년에 1번</span>, 주로 3~4월경에 줘요.
-                      삼성전자, 현대차 등 대부분의 한국 기업이 연 1회 배당해요.
+                      삼성전자처럼 3개월마다 주는 회사도 있어요.
                     </p>
                   </div>
                 </div>
@@ -220,9 +220,9 @@ function DividendsSection() {
                     1
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-[#2563EB]">12월 31일 (배당기준일)</p>
+                    <p className="text-sm font-bold text-[#2563EB]">배당기준일 (12월 31일인 회사가 많아요)</p>
                     <p className="text-xs text-[#8B7E74]">
-                      이날 주식을 갖고 있어야 배당을 받을 권리가 생겨요
+                      이날 주주 명부에 이름이 있어야 배당을 받아요. 2~3월로 정하는 회사도 있어요
                     </p>
                   </div>
                 </div>
@@ -266,11 +266,11 @@ function DividendsSection() {
                     배당 받으려면 언제까지 사야 하나요?
                   </h3>
                   <p className="text-xs text-[#5C4A3A] leading-relaxed mb-2">
-                    한국 주식은 <span className="font-bold text-[#FF8A00]">12월 29일(배당락일 이전)</span>까지 사야
-                    12월 31일 명부에 이름이 올라가요!
+                    주식을 사고 <span className="font-bold text-[#FF8A00]">2영업일 뒤</span>에 명부에 이름이 올라가요.
+                    그래서 배당기준일보다 적어도 2영업일 먼저 사야 해요. 연말 마지막 날은 주식시장이 쉬니 하루 더 일찍 계산하세요!
                   </p>
                   <div className="bg-white rounded-lg p-2 text-xs text-[#8B7E74]">
-                    ⚠️ 배당락일(12월 30일)부터는 사도 배당을 못 받아요
+                    ⚠️ 배당락일부터는 사도 이번 배당을 못 받아요. 날짜는 해마다, 회사마다 달라서 증권사 앱에서 확인하세요
                   </div>
                 </div>
               </div>
@@ -408,6 +408,9 @@ function DividendsSection() {
                         <p className="text-center text-[10px] text-[#8B7E74]">
                           배당수익률: {currentStock.dividendYield}%
                         </p>
+                        <p className="text-center text-xs text-[#DC2626] mt-1">
+                          주가와 배당금은 예시 숫자예요
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -425,7 +428,7 @@ function DividendsSection() {
             {/* 대표 배당주 소개 */}
             <div className="bg-white rounded-xl p-4 border border-[#E8DDD3]">
               <h3 className="text-sm font-bold text-[#3E2C1C] mb-3">
-                🌟 초보자에게 추천하는 배당주
+                🌟 배당으로 알려진 회사 (추천이 아니에요)
               </h3>
               <div className="space-y-2">
                 <div className="flex items-start gap-2 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-3 border border-blue-200">

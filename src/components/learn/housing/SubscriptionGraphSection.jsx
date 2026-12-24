@@ -53,7 +53,7 @@ function SubscriptionGraphSection() {
           }}
         >
           {showTitleTip && (
-            <div className="absolute top-4 left-6 bg-[#4A3F35] rounded-lg px-3 py-2 whitespace-nowrap z-20">
+            <div className="absolute top-4 left-6 bg-[#4A3F35] rounded-lg px-3 py-2 w-max max-w-[260px] z-20">
               <p className="text-[11px] text-white tracking-tighter">
                 한 번 해지하면 그동안 쌓인 '시간 점수'가 모두 사라지니 절대 해지하지 마세요!
               </p>
@@ -104,7 +104,7 @@ function SubscriptionGraphSection() {
                           const tooltipText = tooltipTexts[item.SUBSCRPT_AREA_CODE_NM] || '매달 10만원씩 꾸준히 넣는 것이 가장 유리해요';
 
                           return (
-                            <div className="absolute bottom-full left-0 mb-2 bg-[#4A3F35] rounded-lg px-3 py-2 whitespace-nowrap z-10">
+                            <div className="absolute bottom-full left-0 mb-2 bg-[#4A3F35] rounded-lg px-3 py-2 w-max max-w-[260px] z-10">
                               <p className="text-[11px] text-white tracking-tighter">
                                 {tooltipText}
                               </p>
@@ -148,7 +148,7 @@ function SubscriptionGraphSection() {
                       return (
                         <div className="mt-2 w-full bg-[#FFF9F0] border border-[#FFEDD5] p-4 rounded-2xl">
                           <p className="text-xs text-[#4A3F35] font-bold mb-2">
-                            {item.SUBSCRPT_AREA_CODE_NM} 연령대별 청약 순위
+                            {mappedRegion} 연령대별 신청자 순위
                           </p>
                           {regionAgeData.length > 0 ? (
                             <div className="space-y-1.5">
@@ -156,7 +156,7 @@ function SubscriptionGraphSection() {
                                 <div key={idx} className="flex items-center gap-2">
                                   <span className="text-xs text-[#4A3F35]">{age.label}</span>
                                   <span className={`text-xs font-semibold ${idx === 0 ? 'text-[#FF8A00]' : 'text-[#4A3F35]'}`}>
-                                    {idx + 1}순위
+                                    {idx + 1}위
                                   </span>
                                   {idx === 0 && (
                                     <span className="text-[10px] text-gray-500">
@@ -309,7 +309,7 @@ function SubscriptionGraphSection() {
             ⭐ 특별공급 안내
           </h3>
           <p className="text-xs text-[#64748B] mb-4">
-            일반공급보다 경쟁률이 낮은 특별공급! 자격 요건을 확인해보세요.
+            일반공급보다 경쟁률이 낮은 특별공급! 자세한 기준은 집마다 다르니 입주자모집공고를 꼭 확인하세요.
           </p>
 
           <div className="grid grid-cols-2 gap-3">
@@ -377,13 +377,13 @@ function SubscriptionGraphSection() {
                 <span className="text-xl">👨‍👩‍👧‍👦</span>
                 <p className="text-sm font-bold text-green-800">다자녀</p>
               </div>
-              <p className="text-[10px] text-[#4A3F35]">자녀 <span className="num-label relative top-[2px]">3</span>명 이상</p>
+              <p className="text-[10px] text-[#4A3F35]">자녀 <span className="num-label relative top-[2px]">2</span>명 이상</p>
               {selectedSpecial === 'multichild' && (
                 <div className="absolute top-full left-0 right-0 mt-2 bg-green-800 rounded-xl p-4 z-10 shadow-2xl">
                   <p className="text-xs text-white font-bold mb-2">✓ 자격 요건</p>
                   <div className="space-y-1 text-[10px] text-white">
-                    <p>• 미성년 자녀 <span className="num-label relative top-[2px]">3</span>명 이상 (태아 포함)</p>
-                    <p>• 소득 기준: 없음</p>
+                    <p>• 미성년 자녀 <span className="num-label relative top-[2px]">2</span>명 이상 (태아 포함)</p>
+                    <p>• 소득 기준: 민영주택은 없음, 공공주택은 있음</p>
                     <p>• 청약통장 가입 (지역별 상이)</p>
                   </div>
                   <div className="absolute top-0 left-4 w-0 h-0 border-l-[8px] border-r-[8px] border-b-[8px] border-transparent border-b-green-800 -translate-y-full"></div>
@@ -409,7 +409,7 @@ function SubscriptionGraphSection() {
                   <p className="text-xs text-white font-bold mb-2">✓ 자격 요건</p>
                   <div className="space-y-1 text-[10px] text-white">
                     <p>• <span className="num-label relative top-[2px]">65</span>세 이상 직계존속 부양 (<span className="num-label relative top-[2px]">3</span>년 이상)</p>
-                    <p>• 소득 기준: 없음</p>
+                    <p>• 소득 기준: 민영주택은 없음, 공공주택은 있음</p>
                     <p>• 청약 가점 높은 순으로 당첨</p>
                   </div>
                   <div className="absolute top-0 left-4 w-0 h-0 border-l-[8px] border-r-[8px] border-b-[8px] border-transparent border-b-purple-800 -translate-y-full"></div>

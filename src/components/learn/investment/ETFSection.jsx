@@ -13,7 +13,7 @@ function ETFSection() {
 
   const tabs = ['ETF란?', '왜 좋나요?', '인기 ETF 종류'];
 
-  // Top 5 ETF 실시간 데이터 (실제로는 API에서 가져와야 함)
+  // 대표 ETF 예시 (가격, 등락, 구성 비율은 실제 값이 아님)
   const top5EtfData = [
     {
       name: 'KODEX 200',
@@ -136,15 +136,15 @@ function ETFSection() {
         {/* 탭 1: ETF란? */}
         {activeTab === 0 && (
           <div className="space-y-4">
-            {/* 오늘의 ETF 위젯 - 캐러셀 */}
+            {/* ETF 예시 - 캐러셀 */}
             <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 border-2 border-blue-300">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-sm font-bold text-[#2563EB] flex items-center gap-2">
                   <span>📊</span>
-                  <span>오늘의 인기 ETF Top 5</span>
+                  <span>대표 ETF 5가지</span>
                 </h3>
-                <div className="text-xs text-[#2563EB]">
-                  ✓ 실시간
+                <div className="text-xs text-[#DC2626]">
+                  예시 숫자예요
                 </div>
               </div>
 
@@ -344,7 +344,7 @@ function ETFSection() {
                   <div className="bg-white rounded-lg p-3 border border-blue-200">
                     <h4 className="text-xs font-bold text-[#3E2C1C] mb-3 flex items-center gap-2">
                       <span>📊</span>
-                      <span>{currentEtf.name} ETF 구성</span>
+                      <span>{currentEtf.name} ETF 구성 (예시)</span>
                     </h4>
                     <div className="space-y-3">
                       {currentEtf.composition.map((item, idx) => (

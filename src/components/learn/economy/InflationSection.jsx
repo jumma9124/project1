@@ -136,7 +136,7 @@ function InflationSection() {
                 <input
                   type="number"
                   value={calcAmount}
-                  onChange={(e) => setCalcAmount(Number(e.target.value) || 0)}
+                  onChange={(e) => setCalcAmount(Math.max(0, Number(e.target.value) || 0))}
                   className="flex-1 px-3 py-2 text-sm border border-[#E8DDD3] rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-400"
                 />
                 <span className="text-xs text-[#8B7E74]">원</span>

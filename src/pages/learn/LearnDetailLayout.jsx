@@ -1,14 +1,16 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import useGoBack from '../../hooks/useGoBack';
 
 function LearnDetailLayout({ video, children }) {
   const navigate = useNavigate();
+  const goBack = useGoBack('/learn');
 
   return (
     <div className="min-h-screen bg-[#FCF9F5] flex flex-col max-w-screen-sm mx-auto">
       {/* 헤더 */}
       <header className="mx-4 mt-4 py-4 px-4 rounded-2xl flex items-center justify-between">
-        <button onClick={() => navigate(-1)} className="text-[#8B7E74] text-xs">
+        <button onClick={goBack} className="text-[#8B7E74] text-xs">
           뒤로
         </button>
         <h1 className="text-xl text-[#3E2C1C]">Learn</h1>

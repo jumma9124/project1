@@ -9,18 +9,22 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pages: write
+  contents: read
 
 concurrency:
   group: site-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
 
 jobs:
   update:
+    permissions:
+      contents: write
+      pages: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false # 외부 패키지가 저장소 쓰기 권한을 읽지 못하게 한다
 
       - uses: actions/setup-node@v5
         with:
@@ -62,6 +66,19 @@ jobs:
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
               commit -m "사이트 업데이트 $(TZ=Asia/Seoul date +%F)"
+          gh auth setup-git
           git push origin gh-pages
           # GITHUB_TOKEN으로 올린 커밋은 Pages 빌드를 시작하지 않으므로 직접 요청
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+  # 공개 저장소는 60일 동안 활동이 없으면 예약 실행이 꺼지므로, 매일 실행될 때 켜진 상태로 되돌린다
+  keep-schedule:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    permissions:
+      actions: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update-site.yml/enable"

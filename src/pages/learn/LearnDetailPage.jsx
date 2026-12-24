@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
 import LearnDetailLayout from './LearnDetailLayout';
 import contentData from '../../data/contentData';
 import { markTermViewed } from '../../utils/viewedTerms';
@@ -46,7 +46,7 @@ const commonStyles = {
 
 function LearnDetailPage() {
   const { id } = useParams();
-  const item = contentData[id];
+  const item = Object.hasOwn(contentData, id) ? contentData[id] : null;
   const [showIsaTaxTip, setShowIsaTaxTip] = React.useState(false);
   const [showIsaIndustryTip, setShowIsaIndustryTip] = React.useState(false);
   const [showIsaGraphTaxTip, setShowIsaGraphTaxTip] = React.useState(false);
@@ -55,6 +55,8 @@ function LearnDetailPage() {
   React.useEffect(() => {
     if (item) markTermViewed(Number(id));
   }, [id, item]);
+
+  if (!item) return <Navigate to="/learn" replace />;
 
   // video 객체 — videoUrl이 있으면 재생, 없으면 준비중 placeholder 표시
   const video = item
@@ -126,7 +128,7 @@ function LearnDetailPage() {
                 }}
               >
                 {parseInt(id) === 10 && showIsaTaxTip && (
-                  <div className="absolute top-4 right-6 bg-[#4A3F35] rounded-lg px-3 py-2 whitespace-nowrap z-20">
+                  <div className="absolute top-4 right-6 bg-[#4A3F35] rounded-lg px-3 py-2 w-max max-w-[260px] z-20">
                     <p className="text-[11px] text-white tracking-tighter">
                       ISA는 수익에서 손실을 뺀 '순수익'에 대해서만 세금을 계산해서 훨씬 유리해요!
                     </p>
@@ -169,7 +171,7 @@ function LearnDetailPage() {
                       <h4 className="text-sm font-bold text-[#4A3F35] mb-2"><span className="text-[#059669]">✓</span> 나는 어떤 ISA가 맞을까?</h4>
                       <div className="space-y-2 text-xs text-[#4A3F35]">
                         <div className="flex items-start gap-2">
-                          <span className="font-bold text-[#FF8A00] shrink-0">중개형 (강력 추천!):</span>
+                          <span className="font-bold text-[#FF8A00] shrink-0">중개형:</span>
                           <span>내가 직접 주식이나 ETF를 골라 투자하고 싶을 때.</span>
                         </div>
                         <div className="flex items-start gap-2">

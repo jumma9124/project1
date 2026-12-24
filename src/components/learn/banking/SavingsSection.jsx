@@ -197,14 +197,20 @@ function SavingsSection() {
         </div>
       </div>
 
-      {/* ── 실시간 적금 금리 TOP 5 ── */}
+      {/* ── 적금 금리 비교 링크 ── */}
       <div className={`${commonStyles.card} mt-4`}>
-        <h3 className="text-sm font-bold text-[#4A3F35] mb-1">12개월 적금 금리 TOP 5</h3>
-        <p className="text-[11px] text-[#8B7E74] mb-4">최고 우대금리 기준, 은행권</p>
-
-        <div className="py-8 text-center">
-          <p className="text-xs text-[#8B7E74]">금리 데이터를 불러올 수 없어요.</p>
-        </div>
+        <h3 className="text-sm font-bold text-[#4A3F35] mb-1">은행별 적금 금리 비교하기</h3>
+        <p className="text-xs text-[#8B7E74] leading-relaxed mb-4">
+          금융감독원의 '금융상품한눈에'에서 지금 금리를 한 번에 비교할 수 있어요.
+        </p>
+        <a
+          href="https://finlife.fss.or.kr/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block w-full py-3 rounded-xl bg-[#2563EB] text-white text-sm text-center"
+        >
+          금융상품한눈에 열기
+        </a>
       </div>
 
       {/* ── 적금 꿀팁 ── */}
