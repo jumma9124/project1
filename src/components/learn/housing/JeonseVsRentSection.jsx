@@ -44,7 +44,7 @@ function JeonseVsRentSection() {
                     <input
                       type="number"
                       value={jeonseDeposit}
-                      onChange={(e) => setJeonseDeposit(Number(e.target.value))}
+                      onChange={(e) => setJeonseDeposit(Math.max(0, Number(e.target.value)))}
                       className="w-full px-2 py-1.5 text-xs border border-blue-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 mt-1"
                     />
                   </div>
@@ -54,7 +54,7 @@ function JeonseVsRentSection() {
                       type="number"
                       step="0.1"
                       value={loanRate}
-                      onChange={(e) => setLoanRate(Number(e.target.value))}
+                      onChange={(e) => setLoanRate(Math.max(0, Number(e.target.value)))}
                       className="w-full px-2 py-1.5 text-xs border border-blue-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 mt-1"
                     />
                   </div>
@@ -66,7 +66,7 @@ function JeonseVsRentSection() {
                     <input
                       type="number"
                       value={jeonseMaintenance}
-                      onChange={(e) => setJeonseMaintenance(Number(e.target.value))}
+                      onChange={(e) => setJeonseMaintenance(Math.max(0, Number(e.target.value)))}
                       className="w-full px-2 py-1.5 text-xs border border-blue-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 mt-1"
                     />
                   </div>
@@ -91,7 +91,7 @@ function JeonseVsRentSection() {
                     <input
                       type="number"
                       value={rentDeposit}
-                      onChange={(e) => setRentDeposit(Number(e.target.value))}
+                      onChange={(e) => setRentDeposit(Math.max(0, Number(e.target.value)))}
                       className="w-full px-2 py-1.5 text-xs border border-orange-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-orange-400 mt-1"
                     />
                   </div>
@@ -100,7 +100,7 @@ function JeonseVsRentSection() {
                     <input
                       type="number"
                       value={monthlyRent}
-                      onChange={(e) => setMonthlyRent(Number(e.target.value))}
+                      onChange={(e) => setMonthlyRent(Math.max(0, Number(e.target.value)))}
                       className="w-full px-2 py-1.5 text-xs border border-orange-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-orange-400 mt-1"
                     />
                   </div>
@@ -112,7 +112,7 @@ function JeonseVsRentSection() {
                     <input
                       type="number"
                       value={rentMaintenance}
-                      onChange={(e) => setRentMaintenance(Number(e.target.value))}
+                      onChange={(e) => setRentMaintenance(Math.max(0, Number(e.target.value)))}
                       className="w-full px-2 py-1.5 text-xs border border-orange-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-orange-400 mt-1"
                     />
                   </div>

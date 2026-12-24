@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import useGoBack from '../../hooks/useGoBack';
 
 // 자산 클래스별 정보
 const assetInfo = {
@@ -12,7 +12,7 @@ const assetInfo = {
 };
 
 function PortfolioPage() {
-  const navigate = useNavigate();
+  const goBack = useGoBack();
 
   // 사용자 자산 목록
   const [assets, setAssets] = useState([
@@ -154,7 +154,7 @@ function PortfolioPage() {
       <header className="mx-4 mt-4 py-4 px-4 rounded-2xl flex items-center justify-between">
         <div className="w-6 h-6" />
         <h1 className="text-xl text-[#3E2C1C]">Portfolio</h1>
-        <button onClick={() => navigate(-1)} className="text-[#8B7E74] text-xs">
+        <button onClick={goBack} className="text-[#8B7E74] text-xs">
           닫기
         </button>
       </header>
@@ -225,13 +225,14 @@ function PortfolioPage() {
                     <div className="col-span-4">
                       <input
                         type="number"
+                        min="0"
                         value={asset.amount || ''}
-                        onChange={(e) => updateAsset(asset.id, 'amount', e.target.value)}
+                        onChange={(e) => updateAsset(asset.id, 'amount', e.target.value.replace('-', ''))}
                         placeholder={asset.type === '달러' ? '환산금액 (원화)' : '금액'}
                         className="w-full px-2 py-1.5 text-xs border border-[#E8DDD3] rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-400"
                       />
                       {asset.type === '달러' && (
-                        <p className="text-[9px] text-[#10B981] mt-0.5">💱 환율 1,350원 기준</p>
+                        <p className="text-[9px] text-[#10B981] mt-0.5">💱 원화로 바꾼 금액을 적어 주세요</p>
                       )}
                     </div>
 

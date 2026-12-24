@@ -8,6 +8,7 @@ function PublicUtilitiesSection() {
   // D-Day 계산 함수
   const calculateDDay = (dueDay) => {
     const today = new Date();
+    today.setHours(0, 0, 0, 0); // 시각이 남아 있으면 납부일 당일을 지난 날로 본다
     const currentYear = today.getFullYear();
     const currentMonth = today.getMonth();
 
@@ -23,7 +24,7 @@ function PublicUtilitiesSection() {
     }
 
     const diffTime = dueDate - today;
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
     return diffDays;
   };
 
@@ -135,7 +136,7 @@ function PublicUtilitiesSection() {
       <div className="bg-gradient-to-r from-[#FFF9F0] to-[#FFF5E6] rounded-2xl p-5 border-2 border-[#FFEDD5]">
         <div className="flex items-start justify-between">
           <div>
-            <p className="text-xs text-[#8B7E74] mb-1">이번 달 예상 공공요금</p>
+            <p className="text-xs text-[#8B7E74] mb-1">이번 달 공공요금 (예시)</p>
             <p className="text-3xl font-bold text-[#3E2C1C]">
               {totalAmount.toLocaleString('ko-KR')}
               <span className="text-base font-medium">원</span>
@@ -149,7 +150,7 @@ function PublicUtilitiesSection() {
           {nextDueInfo && (
             <div className="bg-white rounded-xl p-3 shadow-sm border border-[#FFEDD5] text-center min-w-[80px]">
               <p className="text-[9px] text-[#8B7E74]">다음 납부</p>
-              <p className="text-lg font-bold text-[#DC2626]">D-{nextDueInfo.dDay}</p>
+              <p className="text-lg font-bold text-[#DC2626]">{nextDueInfo.dDay === 0 ? '오늘' : `D-${nextDueInfo.dDay}`}</p>
               <p className="text-[10px] text-[#5C4A3A]">{nextDueInfo.icon} {nextDueInfo.type}</p>
             </div>
           )}
@@ -159,7 +160,7 @@ function PublicUtilitiesSection() {
       {/* 가상 고지서 UI - 탭 형태 */}
       <div className="bg-white rounded-2xl p-5 border border-[#E8DDD3]">
         <h3 className="text-sm font-bold text-[#3E2C1C] mb-4 flex items-center gap-2">
-          <span className="text-lg">🧾</span> 이번 달 고지서
+          <span className="text-lg">🧾</span> 이번 달 고지서 (예시)
         </h3>
 
         {/* 탭 버튼 */}
@@ -214,7 +215,7 @@ function PublicUtilitiesSection() {
                   {/* D-Day 배지 */}
                   <div className={`px-3 py-1 rounded-full ${dDay <= 3 ? 'bg-red-100' : dDay <= 7 ? 'bg-orange-100' : 'bg-green-100'}`}>
                     <span className={`text-xs font-bold ${dDay <= 3 ? 'text-red-600' : dDay <= 7 ? 'text-orange-600' : 'text-green-600'}`}>
-                      D-{dDay}
+                      {dDay === 0 ? '오늘' : `D-${dDay}`}
                     </span>
                   </div>
                 </div>

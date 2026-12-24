@@ -20,25 +20,7 @@ function StocksSection() {
   // 하루 한 번 저장되는 시장 지수
   const { data: fetchedMarketData, loading: marketLoading } = usePublicData('market');
 
-  // 폴백 데이터 (로딩 중이거나 데이터가 없을 때)
-  const defaultMarketData = {
-    kospi: {
-      name: '코스피',
-      value: 2567.89,
-      changeRate: 1.23,
-      changeValue: 31.2,
-    },
-    kosdaq: {
-      name: '코스닥',
-      value: 745.32,
-      changeRate: -0.87,
-      changeValue: -6.5,
-    },
-  };
-
-  const marketData = fetchedMarketData || defaultMarketData;
-  // 지수를 못 불러오면 실제 지수가 아닌 예시 숫자임을 표시
-  const isSampleData = !marketLoading && !fetchedMarketData;
+  const marketData = fetchedMarketData?.kospi && fetchedMarketData?.kosdaq ? fetchedMarketData : null;
 
   // 시장 날씨 판정 함수
   const getMarketWeather = (changeRate) => {
@@ -68,9 +50,9 @@ function StocksSection() {
     }
   };
 
-  const kospiWeather = getMarketWeather(marketData.kospi.changeRate);
-  const kosdaqWeather = getMarketWeather(marketData.kosdaq.changeRate);
-  const marketMood = getMarketMood(marketData.kospi.changeRate, marketData.kosdaq.changeRate);
+  const kospiWeather = marketData && getMarketWeather(marketData.kospi.changeRate);
+  const kosdaqWeather = marketData && getMarketWeather(marketData.kosdaq.changeRate);
+  const marketMood = marketData && getMarketMood(marketData.kospi.changeRate, marketData.kosdaq.changeRate);
 
   // 주식 가격 계산
   const pricePerShare = Math.round(investment / shares);
@@ -110,154 +92,157 @@ function StocksSection() {
                 <span className="text-xs text-[#8B7E74]">업데이트 중...</span>
               </div>
             )}
-            {isSampleData && (
-              <div className="text-xs font-bold text-[#DC2626]">
-                예시 숫자예요
-              </div>
-            )}
-            {!marketLoading && !isSampleData && (
+            {marketData && (
               <div className="text-xs text-[#059669]">
-                {parseInt(fetchedMarketData.kospi.date.slice(5, 7), 10)}월 {parseInt(fetchedMarketData.kospi.date.slice(8), 10)}일 기준
+                {parseInt(marketData.kospi.date.slice(5, 7), 10)}월 {parseInt(marketData.kospi.date.slice(8), 10)}일 기준
               </div>
             )}
           </div>
         </div>
+
+        {!marketLoading && !marketData && (
+          <p className="text-xs text-[#8B7E74]">지수를 불러올 수 없어요.</p>
+        )}
 
         {/* 코스피/코스닥 지수 */}
-        <div className="space-y-3 mb-3">
-          {/* 코스피 */}
-          <div>
-            <div
-              onClick={() => {
-                setShowKospiExplanation(!showKospiExplanation);
-                setShowKosdaqExplanation(false);
-              }}
-              className="rounded-xl p-4 border-2 cursor-pointer hover:opacity-90 transition-opacity"
-              style={{
-                backgroundColor: kospiWeather.bgColor,
-                borderColor: kospiWeather.color
-              }}
-            >
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-[#3E2C1C]">{marketData.kospi.name}</span>
-                <div className="flex items-center gap-1">
-                  <span className="text-lg">{kospiWeather.icon}</span>
-                  <span className="text-xs font-bold" style={{ color: kospiWeather.color }}>
-                    {kospiWeather.text}
-                  </span>
+        {marketData && (
+          <>
+            <div className="space-y-3 mb-3">
+              {/* 코스피 */}
+              <div>
+                <div
+                  onClick={() => {
+                    setShowKospiExplanation(!showKospiExplanation);
+                    setShowKosdaqExplanation(false);
+                  }}
+                  className="rounded-xl p-4 border-2 cursor-pointer hover:opacity-90 transition-opacity"
+                  style={{
+                    backgroundColor: kospiWeather.bgColor,
+                    borderColor: kospiWeather.color
+                  }}
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-bold text-[#3E2C1C]">{marketData.kospi.name}</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-lg">{kospiWeather.icon}</span>
+                      <span className="text-xs font-bold" style={{ color: kospiWeather.color }}>
+                        {kospiWeather.text}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="text-xl font-bold text-[#3E2C1C] mb-1">
+                    {marketData.kospi.value.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </p>
+                  <div className="flex items-center gap-1">
+                    <span
+                      className="text-xs font-bold"
+                      style={{ color: marketData.kospi.changeRate >= 0 ? '#EF4444' : '#2563EB' }}
+                    >
+                      {marketData.kospi.changeRate >= 0 ? '▲' : '▼'}
+                      {Math.abs(marketData.kospi.changeValue).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    </span>
+                    <span
+                      className="text-xs font-bold"
+                      style={{ color: marketData.kospi.changeRate >= 0 ? '#EF4444' : '#2563EB' }}
+                    >
+                      ({marketData.kospi.changeRate >= 0 ? '+' : ''}{marketData.kospi.changeRate.toFixed(2)}%)
+                    </span>
+                  </div>
                 </div>
+
+                {/* 코스피 설명 (아코디언) */}
+                {showKospiExplanation && (
+                  <div className="mt-2 bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 border border-green-200 animate-fadeIn">
+                    <div className="flex items-start gap-2 mb-2">
+                      <span className="text-lg">🏟️</span>
+                      <h4 className="text-sm font-bold text-[#059669]">코스피(KOSPI)란?</h4>
+                    </div>
+                    <p className="text-xs text-[#5C4A3A] leading-relaxed ml-6">
+                      우리나라 <span className="font-bold text-[#059669]">대장주들이 모인 운동장</span>이에요.
+                      삼성전자 같은 큰 회사들의 성적을 합친 지수입니다.
+                    </p>
+                  </div>
+                )}
               </div>
-              <p className="text-xl font-bold text-[#3E2C1C] mb-1">
-                {marketData.kospi.value.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-              </p>
-              <div className="flex items-center gap-1">
-                <span
-                  className="text-xs font-bold"
-                  style={{ color: marketData.kospi.changeRate >= 0 ? '#EF4444' : '#2563EB' }}
+
+              {/* 코스닥 */}
+              <div>
+                <div
+                  onClick={() => {
+                    setShowKosdaqExplanation(!showKosdaqExplanation);
+                    setShowKospiExplanation(false);
+                  }}
+                  className="rounded-xl p-4 border-2 cursor-pointer hover:opacity-90 transition-opacity"
+                  style={{
+                    backgroundColor: kosdaqWeather.bgColor,
+                    borderColor: kosdaqWeather.color
+                  }}
                 >
-                  {marketData.kospi.changeRate >= 0 ? '▲' : '▼'}
-                  {Math.abs(marketData.kospi.changeValue).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                </span>
-                <span
-                  className="text-xs font-bold"
-                  style={{ color: marketData.kospi.changeRate >= 0 ? '#EF4444' : '#2563EB' }}
-                >
-                  ({marketData.kospi.changeRate >= 0 ? '+' : ''}{marketData.kospi.changeRate.toFixed(2)}%)
-                </span>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-bold text-[#3E2C1C]">{marketData.kosdaq.name}</span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-lg">{kosdaqWeather.icon}</span>
+                      <span className="text-xs font-bold" style={{ color: kosdaqWeather.color }}>
+                        {kosdaqWeather.text}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="text-xl font-bold text-[#3E2C1C] mb-1">
+                    {marketData.kosdaq.value.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </p>
+                  <div className="flex items-center gap-1">
+                    <span
+                      className="text-xs font-bold"
+                      style={{ color: marketData.kosdaq.changeRate >= 0 ? '#EF4444' : '#2563EB' }}
+                    >
+                      {marketData.kosdaq.changeRate >= 0 ? '▲' : '▼'}
+                      {Math.abs(marketData.kosdaq.changeValue).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    </span>
+                    <span
+                      className="text-xs font-bold"
+                      style={{ color: marketData.kosdaq.changeRate >= 0 ? '#EF4444' : '#2563EB' }}
+                    >
+                      ({marketData.kosdaq.changeRate >= 0 ? '+' : ''}{marketData.kosdaq.changeRate.toFixed(2)}%)
+                    </span>
+                  </div>
+                </div>
+
+                {/* 코스닥 설명 (아코디언) */}
+                {showKosdaqExplanation && (
+                  <div className="mt-2 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-200 animate-fadeIn">
+                    <div className="flex items-start gap-2 mb-2">
+                      <span className="text-lg">🚀</span>
+                      <h4 className="text-sm font-bold text-[#2563EB]">코스닥(KOSDAQ)이란?</h4>
+                    </div>
+                    <p className="text-xs text-[#5C4A3A] leading-relaxed ml-6">
+                      미래 성장이 기대되는 <span className="font-bold text-[#2563EB]">IT/벤처 기업들이 모인 운동장</span>이에요.
+                      변화가 빠르고 활기찬 곳입니다.
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
 
-            {/* 코스피 설명 (아코디언) */}
-            {showKospiExplanation && (
-              <div className="mt-2 bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 border border-green-200 animate-fadeIn">
-                <div className="flex items-start gap-2 mb-2">
-                  <span className="text-lg">🏟️</span>
-                  <h4 className="text-sm font-bold text-[#059669]">코스피(KOSPI)란?</h4>
-                </div>
-                <p className="text-xs text-[#5C4A3A] leading-relaxed ml-6">
-                  우리나라 <span className="font-bold text-[#059669]">대장주들이 모인 운동장</span>이에요.
-                  삼성전자 같은 큰 회사들의 성적을 합친 지수입니다.
-                </p>
-              </div>
-            )}
-          </div>
-
-          {/* 코스닥 */}
-          <div>
-            <div
-              onClick={() => {
-                setShowKosdaqExplanation(!showKosdaqExplanation);
-                setShowKospiExplanation(false);
-              }}
-              className="rounded-xl p-4 border-2 cursor-pointer hover:opacity-90 transition-opacity"
-              style={{
-                backgroundColor: kosdaqWeather.bgColor,
-                borderColor: kosdaqWeather.color
-              }}
-            >
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-[#3E2C1C]">{marketData.kosdaq.name}</span>
-                <div className="flex items-center gap-1">
-                  <span className="text-lg">{kosdaqWeather.icon}</span>
-                  <span className="text-xs font-bold" style={{ color: kosdaqWeather.color }}>
-                    {kosdaqWeather.text}
-                  </span>
-                </div>
-              </div>
-              <p className="text-xl font-bold text-[#3E2C1C] mb-1">
-                {marketData.kosdaq.value.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            {/* 시장 분위기 */}
+            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-3 border border-blue-200">
+              <p className="text-xs text-center text-[#3E2C1C] font-medium">
+                💬 {marketMood}
               </p>
-              <div className="flex items-center gap-1">
-                <span
-                  className="text-xs font-bold"
-                  style={{ color: marketData.kosdaq.changeRate >= 0 ? '#EF4444' : '#2563EB' }}
-                >
-                  {marketData.kosdaq.changeRate >= 0 ? '▲' : '▼'}
-                  {Math.abs(marketData.kosdaq.changeValue).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                </span>
-                <span
-                  className="text-xs font-bold"
-                  style={{ color: marketData.kosdaq.changeRate >= 0 ? '#EF4444' : '#2563EB' }}
-                >
-                  ({marketData.kosdaq.changeRate >= 0 ? '+' : ''}{marketData.kosdaq.changeRate.toFixed(2)}%)
-                </span>
-              </div>
             </div>
 
-            {/* 코스닥 설명 (아코디언) */}
-            {showKosdaqExplanation && (
-              <div className="mt-2 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-200 animate-fadeIn">
-                <div className="flex items-start gap-2 mb-2">
-                  <span className="text-lg">🚀</span>
-                  <h4 className="text-sm font-bold text-[#2563EB]">코스닥(KOSDAQ)이란?</h4>
-                </div>
-                <p className="text-xs text-[#5C4A3A] leading-relaxed ml-6">
-                  미래 성장이 기대되는 <span className="font-bold text-[#2563EB]">IT/벤처 기업들이 모인 운동장</span>이에요.
-                  변화가 빠르고 활기찬 곳입니다.
+            {/* 안내 문구 */}
+            <div className="mt-3 pt-3 border-t border-[#E8DDD3] space-y-2">
+              <p className="text-xs text-[#8B7E74] leading-relaxed">
+                <span className="font-bold text-[#FF8A00]">날씨 기준:</span> +1% 이상 맑음 ☀️ / -1% 이하 비 ☔ / 그 사이 흐림 ☁️
+              </p>
+              <div className="bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg p-2.5 border border-orange-200">
+                <p className="text-xs text-center text-[#5C4A3A]">
+                  💡 <span className="font-bold text-[#FF8A00]">카드를 클릭</span>하면 자세한 설명을 볼 수 있어요!
                 </p>
               </div>
-            )}
-          </div>
-        </div>
-
-        {/* 시장 분위기 */}
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-3 border border-blue-200">
-          <p className="text-xs text-center text-[#3E2C1C] font-medium">
-            💬 {isSampleData ? '지금은 지수를 불러오지 못했어요. 위 숫자는 실제 지수가 아니에요.' : marketMood}
-          </p>
-        </div>
-
-        {/* 안내 문구 */}
-        <div className="mt-3 pt-3 border-t border-[#E8DDD3] space-y-2">
-          <p className="text-xs text-[#8B7E74] leading-relaxed">
-            <span className="font-bold text-[#FF8A00]">날씨 기준:</span> +1% 이상 맑음 ☀️ / -1% 이하 비 ☔ / 그 사이 흐림 ☁️
-          </p>
-          <div className="bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg p-2.5 border border-orange-200">
-            <p className="text-xs text-center text-[#5C4A3A]">
-              💡 <span className="font-bold text-[#FF8A00]">카드를 클릭</span>하면 자세한 설명을 볼 수 있어요!
-            </p>
-          </div>
-        </div>
+            </div>
+          </>
+        )}
 
         {/* 공통 핵심 포인트 - 항상 표시 */}
         {(showKospiExplanation || showKosdaqExplanation) && (

@@ -126,9 +126,9 @@ function SalaryPayslipSection() {
                     </button>
 
                     {openTip === i && (
-                      <div className="absolute bottom-full left-0 mb-2 bg-[#4A3F35] rounded-lg px-3 py-2 w-44 z-30">
+                      <div className="absolute bottom-full -left-16 mb-2 bg-[#4A3F35] rounded-lg px-3 py-2 w-44 z-30">
                         <p className="text-[10px] text-white leading-relaxed">{item.tip}</p>
-                        <div className="absolute top-full left-4 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[5px] border-transparent border-t-[#4A3F35]"></div>
+                        <div className="absolute top-full left-24 w-0 h-0 border-l-[5px] border-r-[5px] border-t-[5px] border-transparent border-t-[#4A3F35]"></div>
                       </div>
                     )}
                   </div>

@@ -22,7 +22,7 @@ function BondsSection() {
   const totalInterest = annualInterest * years;
   const totalReturn = investment + totalInterest;
 
-  // 오늘의 채권 금리 데이터 (실제로는 API에서 가져와야 함)
+  // 채권 금리 예시 (실제 금리가 아님)
   const bondRateData = {
     rate: 3.45, // 국고채 3년물 금리 (%)
     change: 0.05, // 전일 대비 변동 (%)
@@ -56,15 +56,15 @@ function BondsSection() {
         {/* 탭 1: 채권이란? */}
         {activeTab === 0 && (
           <div className="space-y-4">
-            {/* 오늘의 채권 금리 위젯 */}
+            {/* 채권 금리 예시 */}
             <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4 border-2 border-green-300">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-sm font-bold text-[#059669] flex items-center gap-2">
                   <span>📊</span>
-                  <span>오늘의 채권 금리</span>
+                  <span>채권 금리 보는 법</span>
                 </h3>
-                <div className="text-xs text-[#059669]">
-                  ✓ 실시간
+                <div className="text-xs text-[#DC2626]">
+                  예시 숫자예요
                 </div>
               </div>
 

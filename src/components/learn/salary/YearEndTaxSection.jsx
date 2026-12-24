@@ -139,7 +139,7 @@ function YearEndTaxSection() {
                 ?
               </button>
               {openTip === 'credit' && (
-                <div className="absolute top-full left-2 mt-2 bg-[#4A3F35] rounded-lg px-3 py-2.5 w-48 z-30">
+                <div className="absolute top-full right-0 mt-2 bg-[#4A3F35] rounded-lg px-3 py-2.5 w-44 z-30">
                   <p className="text-[10px] text-white leading-relaxed">
                     이미 계산된 <span className="font-bold text-[#FFEDD5]">세금에서 바로</span> 빼주는 거예요.<br />
                     소득공제보다 체감이 더 커요!<br />

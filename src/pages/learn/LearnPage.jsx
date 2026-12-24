@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import useGoBack from '../../hooks/useGoBack';
 
 const categories = [
   {
@@ -19,8 +20,8 @@ const categories = [
       { id: 7, name: '적금', eng: 'Installment Savings' },
       { id: 8, name: '단리 vs 복리', eng: 'Simple vs Compound Interest' },
       { id: 9, name: '비과세', eng: 'Tax-exempt' },
-      { id: 10, name: 'ISA', eng: '마법 바구니', ready: true },
-      { id: 11, name: 'CMA/파킹통장', eng: '주차장', ready: true },
+      { id: 10, name: 'ISA', eng: '마법 바구니' },
+      { id: 11, name: 'CMA/파킹통장', eng: '주차장' },
     ],
   },
   {
@@ -49,7 +50,7 @@ const categories = [
       { id: 22, name: '전세 vs 월세', eng: 'Jeonse vs Rent' },
       { id: 23, name: '등기부등본', eng: 'Property Register' },
       { id: 24, name: '확정일자', eng: 'Fixed Date' },
-      { id: 25, name: '주택청약', eng: '번호표', ready: true },
+      { id: 25, name: '주택청약', eng: '번호표' },
       { id: 26, name: '임대차계약서', eng: 'Lease Agreement' },
     ],
   },
@@ -64,6 +65,7 @@ const categories = [
 
 function LearnPage() {
   const navigate = useNavigate();
+  const goBack = useGoBack();
   const [openIdx, setOpenIdx] = useState(null);
 
   const toggleCategory = (idx) => {
@@ -76,7 +78,7 @@ function LearnPage() {
       <header className="mx-4 mt-4 py-4 px-4 rounded-2xl flex items-center justify-between">
         <div className="w-6 h-6" />
         <h1 className="text-xl text-[#3E2C1C]">Learn</h1>
-        <button onClick={() => navigate(-1)} className="text-[#8B7E74] text-xs">
+        <button onClick={goBack} className="text-[#8B7E74] text-xs">
           닫기
         </button>
       </header>
@@ -117,11 +119,6 @@ function LearnPage() {
                         {item.id}. {item.name}
                         <span className="text-[#8B7E74] ml-1.5">({item.eng})</span>
                       </span>
-                      {item.ready && (
-                        <span className="text-xs text-[#C4956A] bg-[#FFF3D6] px-2 py-0.5 rounded-full">
-                          영상 준비됨
-                        </span>
-                      )}
                     </button>
                   ))}
                 </div>

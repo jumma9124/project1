@@ -33,7 +33,6 @@
 | **Build Tool** | Vite 7.3.1 |
 | **Styling** | Tailwind CSS 4.1.18 |
 | **Routing** | React Router DOM 7.13.0 |
-| **Storage** | Firebase Storage |
 | **PDF 생성** | jsPDF, html2canvas |
 | **배포** | GitHub Actions → GitHub Pages (gh-pages 브랜치) |
 
@@ -46,7 +45,6 @@ src/
 ├── App.jsx                          # 메인 라우터
 ├── main.jsx                         # 앱 진입점
 ├── index.css                        # 전역 스타일
-├── firebase.js                      # Firebase 설정
 │
 ├── components/
 │   └── learn/
@@ -190,13 +188,7 @@ src/
 
 - 인증키는 저장소의 Settings > Secrets and variables > Actions에 `PUBLIC_DATA_KEY`로 보관합니다. 소스코드와 사이트 파일에는 포함되지 않습니다.
 - 바로 업데이트하려면 Actions 탭에서 "데이터 업데이트와 배포"를 직접 실행합니다.
-- 금융감독원 FinLife API(6번 예금)는 인증키 활성화 대기로 비활성 상태입니다.
-
----
-
-### Firebase Storage
-- **Bucket**: `project1-13bc0.firebasestorage.app`
-- **설정 파일**: `src/firebase.js`
+- 예금과 적금 금리(6번, 7번)는 금융감독원 '금융상품한눈에' 링크로 안내합니다.
 
 ---
 
