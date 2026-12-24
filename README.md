@@ -123,6 +123,7 @@ src/
 | `/` | MainPage | 메인 화면 (6개 메뉴 버튼) |
 | `/learn` | LearnPage | 28개 금융용어 카테고리 목록 |
 | `/learn/:id` | LearnDetailPage | 개별 용어 상세 페이지 (1-28) |
+| `/menu/:name` | CollectionPage | 메인 메뉴별 모음 (`src/data/collections.js`) |
 | `/portfolio` | PortfolioPage | 자산 포트폴리오 분석 + PDF 내보내기 |
 
 ---
@@ -264,8 +265,8 @@ src/
 - [ ] 예금/적금 API 연동 (FinLife API 활성화 후)
 
 ### 메인 페이지
-- [ ] 메인 3,4,5,6번 메뉴 기능 정의
-- [ ] 메인 상단 빈 공간 활용 (검색 기능?)
+- [x] 메인 메뉴 6개 (경제용어, 포트폴리오, 계산기, 영상, 집 계약, 최신 숫자)
+- [x] 용어 검색, 오늘의 용어
 
 ### 개선사항
 - [ ] 모바일 반응형 최적화

@@ -1,77 +1,89 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { searchTerms, termOfTheDay } from '../../data/collections';
+
+const menus = [
+  { label: '경제용어', icon: '📖', path: '/learn', color: 'bg-[#FFF3D6] border-[#FFE4A8] active:bg-[#FFE9B8]' },
+  { label: '포트폴리오', icon: '🧺', path: '/portfolio', color: 'bg-[#F3E8FF] border-[#E9D5FF] active:bg-[#EDD5FF]' },
+  { label: '계산기', icon: '🧮', path: '/menu/calculators', color: 'bg-[#E8F4FD] border-[#C9E4F5] active:bg-[#D5EBFA]' },
+  { label: '영상', icon: '🎬', path: '/menu/videos', color: 'bg-[#FFE8E3] border-[#FFD0C7] active:bg-[#FFDAD2]' },
+  { label: '집 계약', icon: '🏠', path: '/menu/housing', color: 'bg-[#E6F5E4] border-[#CBE8C7] active:bg-[#D8EED5]' },
+  { label: '최신 숫자', icon: '📊', path: '/menu/latest', color: 'bg-[#FDEFD9] border-[#F7DDB3] active:bg-[#FAE5C4]' },
+];
 
 function MainPage() {
   const navigate = useNavigate();
+  const [query, setQuery] = useState('');
+
+  const searching = query.trim() !== '';
+  const results = searchTerms(query);
+  const today = termOfTheDay();
 
   return (
-    <div className="h-screen bg-[#FFF8F0] flex flex-col max-w-screen-sm mx-auto overflow-hidden">
-      {/* 헤더 */}
-      <header className="mx-4 mt-4 py-4 px-4 rounded-2xl flex items-center justify-between">
-        <button className="text-[#8B7E74]">
-          <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-
-        <h1 className="text-xl text-[#3E2C1C]">아직 타이틀 안정함</h1>
-
-        <div className="w-6 h-6" />
+    <div className="min-h-screen bg-[#FFF8F0] flex flex-col max-w-screen-sm mx-auto px-5 pb-10">
+      <header className="mt-4 py-4 text-center">
+        <h1 className="text-xl text-[#3E2C1C]">보이는 금융</h1>
       </header>
 
-      {/* 검색창 + 메뉴 아이콘 영역 */}
-      <div className="flex-1 flex flex-col items-center justify-end px-5 pb-10">
-        <input
-          type="text"
-          placeholder="오늘은 무엇을 알아볼까요?"
-          className="w-full px-4 py-3 mb-5 rounded-full border border-[#E8DDD3] bg-white text-[#5B4F43] text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FFD89D] focus:border-transparent placeholder-[#3E2C1C99]"
-        />
-        <div className="grid grid-cols-3 gap-4 w-full">
-          {/* 영상 학습 - 따뜻한 노란색 강조 */}
-          <button
-            onClick={() => navigate('/learn')}
-            className="flex flex-col items-center justify-center py-8 bg-[#FFF3D6] rounded-2xl shadow-sm border border-[#FFE4A8] active:bg-[#FFE9B8] transition-colors"
-          >
-            <span className="text-base tracking-tight text-[#3E2C1C]">경제용어</span>
-          </button>
+      <input
+        type="search"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        aria-label="용어 검색"
+        placeholder="오늘은 무엇을 알아볼까요?"
+        className="w-full px-4 py-3 mt-2 rounded-full border border-[#E8DDD3] bg-white text-[#5B4F43] text-base shadow-sm focus:outline-none focus:ring-2 focus:ring-[#FFD89D] focus:border-transparent placeholder-[#3E2C1C99]"
+      />
 
-          {/* Portfolio - 연보라색 파스텔 */}
-          <button
-            onClick={() => navigate('/portfolio')}
-            className="flex flex-col items-center justify-center py-8 bg-[#F3E8FF] rounded-2xl shadow-sm border border-[#E9D5FF] active:bg-[#EDD5FF] transition-colors"
-          >
-            <span className="text-base tracking-tight text-[#3E2C1C]">포트폴리오</span>
-          </button>
-
-          <button
-            className="flex flex-col items-center justify-center py-8 bg-[#E8F4FD] rounded-2xl shadow-sm border border-[#C9E4F5] opacity-50"
-            disabled
-          >
-<span className="text-base tracking-tight text-[#3E2C1C]">3</span>
-          </button>
-
-          <button
-            className="flex flex-col items-center justify-center py-8 bg-[#E8F4FD] rounded-2xl shadow-sm border border-[#C9E4F5] opacity-50"
-            disabled
-          >
-<span className="text-base tracking-tight text-[#3E2C1C]">4</span>
-          </button>
-
-          <button
-            className="flex flex-col items-center justify-center py-8 bg-[#E8F4FD] rounded-2xl shadow-sm border border-[#C9E4F5] opacity-50"
-            disabled
-          >
-<span className="text-base tracking-tight text-[#3E2C1C]">5</span>
-          </button>
-
-          <button
-            className="flex flex-col items-center justify-center py-8 bg-[#E8F4FD] rounded-2xl shadow-sm border border-[#C9E4F5] opacity-50"
-            disabled
-          >
-<span className="text-base tracking-tight text-[#3E2C1C]">6</span>
-          </button>
+      {searching ? (
+        <div className="mt-5" aria-live="polite">
+          {results.length > 0 ? (
+            <ul className="flex flex-col gap-2">
+              {results.map(({ id, item }) => (
+                <li key={id}>
+                  <button
+                    onClick={() => navigate(`/learn/${id}`)}
+                    className="w-full text-left px-4 py-3 bg-white rounded-xl border border-[#E8DDD3] active:bg-[#FFF3D6] transition-colors"
+                  >
+                    <span className="block text-base text-[#3E2C1C]">{item.name}</span>
+                    <span className="block mt-1 text-xs text-[#8B7E74]">{item.description}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="text-center py-10">
+              <p className="text-sm text-[#5B4F43]">찾는 용어가 아직 없어요.</p>
+              <button onClick={() => navigate('/learn')} className="mt-3 text-sm text-[#B45309] underline underline-offset-4">
+                전체 용어 보기
+              </button>
+            </div>
+          )}
         </div>
-      </div>
+      ) : (
+        <>
+          <button
+            onClick={() => navigate(`/learn/${today.id}`)}
+            className="mt-6 w-full text-left p-6 bg-white rounded-3xl border border-[#FFE4A8] shadow-sm active:bg-[#FFFBF2] transition-colors"
+          >
+            <span className="inline-block px-3 py-1 rounded-full bg-[#FFD89D] text-xs text-[#3E2C1C]">오늘의 용어</span>
+            <span className="block mt-3 text-2xl text-[#3E2C1C]">{today.item.name}</span>
+            <span className="block mt-2 text-sm text-[#5B4F43] leading-relaxed">{today.item.description}</span>
+          </button>
+
+          <nav className="grid grid-cols-3 gap-3 mt-6">
+            {menus.map(({ label, icon, path, color }) => (
+              <button
+                key={path}
+                onClick={() => navigate(path)}
+                className={`flex flex-col items-center justify-center gap-2 py-6 rounded-2xl shadow-sm border transition-colors ${color}`}
+              >
+                <span className="text-3xl" aria-hidden="true">{icon}</span>
+                <span className="text-sm tracking-tight text-[#3E2C1C]">{label}</span>
+              </button>
+            ))}
+          </nav>
+        </>
+      )}
     </div>
   );
 }
