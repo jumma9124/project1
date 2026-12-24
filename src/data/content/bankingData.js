@@ -6,7 +6,7 @@ const bankingData = {
     category: 'banking',
     title: '예금',
     description: '목돈을 한 번에 맡기고 만기에 이자를 받는 상품이에요.',
-    videoUrl: null,
+    videoUrl: `${import.meta.env.BASE_URL}videos/time-deposit.mp4`,
     bullets: [
       '목돈을 한꺼번에 넣고 정해진 기간 동안 맡겨요.',
       '만기까지 기다리면 약속한 이자를 받을 수 있어요.',
@@ -19,7 +19,7 @@ const bankingData = {
     category: 'banking',
     title: '적금',
     description: '매달 조금씩 모아서 목돈을 만드는 상품이에요.',
-    videoUrl: null,
+    videoUrl: `${import.meta.env.BASE_URL}videos/installment-savings.mp4`,
     bullets: [
       '매달 정해진 금액을 꼬박꼬박 저축해요.',
       '만기가 되면 원금 + 이자를 한꺼번에 받아요.',
@@ -32,7 +32,7 @@ const bankingData = {
     category: 'banking',
     title: '단리 vs 복리',
     description: '이자를 계산하는 두 가지 방법이에요.',
-    videoUrl: null,
+    videoUrl: `${import.meta.env.BASE_URL}videos/simple-compound.mp4`,
     bullets: [
       '단리: 처음 넣은 돈에만 이자가 붙어요.',
       '복리: 이자에도 이자가 붙어서 눈덩이처럼 불어나요.',
@@ -45,7 +45,7 @@ const bankingData = {
     category: 'banking',
     title: '비과세',
     description: '이자에 붙는 세금을 면제받는 혜택이에요.',
-    videoUrl: null,
+    videoUrl: `${import.meta.env.BASE_URL}videos/tax-exempt.mp4`,
     bullets: [
       '보통 이자의 15.4%가 세금으로 빠져나가요.',
       '비과세 상품은 이 세금을 안 내도 돼요.',

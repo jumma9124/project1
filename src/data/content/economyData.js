@@ -6,7 +6,7 @@ const economyData = {
     category: 'economy',
     title: '인플레이션',
     description: '물가가 계속 오르는 현상이에요.',
-    videoUrl: null,
+    videoUrl: `${import.meta.env.BASE_URL}videos/inflation.mp4`,
     bullets: [
       '같은 돈으로 살 수 있는 것이 점점 줄어들어요.',
       '저축만 하면 돈의 가치가 줄어들 수 있어요.',
@@ -19,7 +19,7 @@ const economyData = {
     category: 'economy',
     title: '공공요금',
     description: '전기, 수도, 가스 등 생활에 필요한 기본 요금이에요.',
-    videoUrl: null,
+    videoUrl: `${import.meta.env.BASE_URL}videos/public-utilities.mp4`,
     bullets: [
       '전기, 수도, 가스, 통신비 등이 해당돼요.',
       '자동이체를 설정하면 연체 걱정이 없어요.',
