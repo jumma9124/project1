@@ -22,7 +22,7 @@ function MainPage() {
   return (
     <div className="min-h-screen bg-[#FFF8F0] flex flex-col max-w-screen-sm mx-auto px-5 pb-10">
       <header className="mt-4 py-4 text-center">
-        <h1 className="text-xl text-[#3E2C1C]">teach</h1>
+        <h1 className="text-xl text-[#3E2C1C]">보이는 금융</h1>
       </header>
 
       <input
