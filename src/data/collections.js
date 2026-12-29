@@ -37,7 +37,7 @@ export const collections = {
   },
   latest: {
     title: '최신 숫자',
-    description: '매일 저녁 새 데이터를 확인해서 보여줘요.',
+    description: '매일 새 데이터를 확인해서 보여줘요.',
     items: [
       { id: 18, label: '코스피와 코스닥 지수' },
       { id: 11, label: '저축은행 예금 금리 TOP 5' },
